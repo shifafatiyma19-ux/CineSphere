@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSphere | Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+    <h1>Cine<span>Sphere</span> Admin</h1>
+    <a href="index.html">View Customer Website ↗</a>
+</header>
+
+<main class="admin-main">
+    <h2>Dashboard Overview</h2>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Movies</p>
+            <h2 id="total-movies">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Total Bookings</p>
+            <h2 id="total-bookings">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Confirmed Bookings</p>
+            <h2 id="confirmed-bookings">0</h2>
+        </div>
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2 id="total-revenue">Rs. 0</h2>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Movie Management</h2>
+
+        <form id="movie-form">
+            <input type="hidden" id="movie-id">
+
+            <label>Movie Name</label>
+            <input type="text" id="movie-name" required placeholder="Movie name">
+
+            <label>Category</label>
+            <select id="movie-category" required>
+                <option value="Action & Adventure">Action & Adventure</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Animation & Family">Animation & Family</option>
+                <option value="Drama & Romance">Drama & Romance</option>
+                <option value="Thriller, Crime & Mystery">Thriller, Crime & Mystery</option>
+            </select>
+
+            <label>Ticket Price (Rs.)</label>
+            <input type="number" id="movie-price" min="1" required>
+
+            <label>Poster Filename</label>
+            <input type="text" id="movie-image" required placeholder="example.webp">
+
+            <label>Movie Status</label>
+            <select id="movie-status">
+                <option value="Now Showing">Now Showing</option>
+                <option value="Upcoming">Upcoming</option>
+            </select>
+
+            <button type="submit" class="gold-button" id="save-movie">
+                Add Movie
+            </button>
+            <button type="button" class="secondary-button" id="reset-movie">
+                Clear Form
+            </button>
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="movie-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Food & Drinks Management</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Price (Rs.)</th>
+                        <th>Update Price</th>
+                    </tr>
+                </thead>
+                <tbody id="food-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Customer Bookings</h2>
+
+        <input type="search" id="booking-search" placeholder="Search by booking ID, name, phone or movie">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Movie</th>
+                        <th>Date & Time</th>
+                        <th>Seats</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="booking-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <p id="admin-message"></p>
+</main>
+
+<footer>
+    <p>CineSphere Admin Panel | 2026</p>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>
