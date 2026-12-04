@@ -428,7 +428,18 @@ footer {
     .section {
         padding: 45px 5%;
     }
-
+.admin-link{
+    color:#D4AF37;
+    border:1PX SOLID #D4AF37;
+    padding:7PX 14PX;
+    border-radius:5PX;
+    transition:0.3S;
+}
+    .admin:hover{
+        background:#D4AF37;
+        color:#100D24;
+    }
+    
     .movie-card img {
         height: 240px;
     }
