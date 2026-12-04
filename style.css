@@ -1,0 +1,298 @@
+/* ==============================
+   CINESPHERE
+   LUXURY CINEMA DESIGN
+============================== */
+
+:root {
+    --background: #100D24;
+    --card: #1C1735;
+    --gold: #D4AF37;
+    --white: #F5F0E8;
+}
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background: var(--background);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn,
+.primary-btn {
+    background: var(--gold);
+    color: #100D24;
+    padding: 11px 22px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(16,13,36,0.98),
+        rgba(16,13,36,0.55)
+    ),
+    url("images/banners/cinema-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-tag {
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    margin-bottom: 30px;
+    color: #D5D0DF;
+}
+
+.primary-btn {
+    display: inline-block;
+}
+
+
+/* SECTION HEADINGS */
+
+section {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading p {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-top: 8px;
+}
+
+
+/* MOVIE CONTAINER */
+
+.movie-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(190px, 1fr));
+
+    gap: 25px;
+}
+
+.movie-card {
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.movie-card h3 {
+    padding: 12px 15px 3px;
+}
+
+.movie-card p {
+    padding: 0 15px;
+    color: #C5BED3;
+    font-size: 13px;
+}
+
+.movie-card .price {
+    color: var(--gold);
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* CATEGORIES */
+
+.category-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category-btn {
+    background: var(--card);
+    color: var(--white);
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.category-btn:hover {
+    background: var(--gold);
+    color: var(--background);
+}
+
+
+/* FOOD */
+
+.food-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: var(--card);
+    padding: 35px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.food-card h3 {
+    color: var(--gold);
+}
+
+.food-card p {
+    margin-top: 10px;
+}
+
+
+/* ABOUT */
+
+.about-section {
+    text-align: center;
+    background: var(--card);
+}
+
+.about-section h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+}
+
+footer h2 {
+    color: var(--gold);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+}
