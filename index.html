@@ -8,11 +8,16 @@
     <title>CineSphere | Luxury Cinema</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- =================================
+         1. NAVIGATION BAR
+    ================================== -->
+
     <header class="navbar">
 
         <div class="logo">
@@ -21,39 +26,43 @@
 
         <nav>
             <a href="#home">Home</a>
-            <a href="#movies">Movies</a>
             <a href="#categories">Categories</a>
+            <a href="#movies">Movies</a>
             <a href="#food">Food & Drinks</a>
             <a href="#about">About</a>
         </nav>
 
-        <a href="#movies" class="nav-btn">
-            Book Tickets
+        <a href="#movies" class="nav-button">
+            Explore Movies
         </a>
 
     </header>
 
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
+    <!-- =================================
+         2. HERO / HOME SECTION
+    ================================== -->
+
+    <section id="home" class="hero">
 
         <div class="hero-content">
 
-            <p class="hero-tag">
+            <p class="hero-subtitle">
                 WELCOME TO CINESPHERE
             </p>
 
             <h1>
                 EXPERIENCE THE
-                <span>MAGIC OF CINEMA</span>
+                <span>MAGIC</span>
+                OF CINEMA
             </h1>
 
-            <p>
+            <p class="hero-description">
                 Discover amazing movies, explore exciting stories
                 and enjoy your ultimate cinema experience.
             </p>
 
-            <a href="#movies" class="primary-btn">
+            <a href="#categories" class="hero-button">
                 Explore Movies
             </a>
 
@@ -62,34 +71,25 @@
     </section>
 
 
-    <!-- MOVIES SECTION -->
-    <section class="movies-section" id="movies">
+    <!-- =================================
+         3. MOVIE CATEGORIES
+    ================================== -->
+
+    <section id="categories">
 
         <div class="section-heading">
-            <p>NOW SHOWING</p>
-            <h2>Explore Movies</h2>
-        </div>
 
-        <div id="movie-container" class="movie-container">
-
-            <!-- JavaScript will display movies here -->
-
-        </div>
-
-    </section>
-
-
-    <!-- CATEGORIES SECTION -->
-    <section class="categories-section" id="categories">
-
-        <div class="section-heading">
             <p>FIND YOUR GENRE</p>
+
             <h2>Movie Categories</h2>
+
         </div>
 
-        <div class="category-container">
+        <div class="category-buttons">
 
-            <button class="category-btn">All Movies</button>
+            <button class="category-btn active">
+                All Movies
+            </button>
 
             <button class="category-btn">
                 Action & Adventure
@@ -116,29 +116,73 @@
     </section>
 
 
-    <!-- FOOD SECTION -->
-    <section class="food-section" id="food">
+    <!-- =================================
+         4. EXPLORE MOVIES
+    ================================== -->
+
+    <section id="movies">
 
         <div class="section-heading">
+
+            <p>NOW SHOWING</p>
+
+            <h2>Explore Movies</h2>
+
+            <p class="section-description">
+                Discover your next favourite movie.
+            </p>
+
+        </div>
+
+        <!-- JavaScript displays all 20 movies here -->
+
+        <div id="movie-container"></div>
+
+    </section>
+
+
+    <!-- =================================
+         5. FOOD & DRINKS
+    ================================== -->
+
+    <section id="food">
+
+        <div class="section-heading">
+
             <p>MAKE IT SPECIAL</p>
+
             <h2>Food & Drinks</h2>
+
+            <p class="section-description">
+                Enjoy your favourite cinema snacks.
+            </p>
+
         </div>
 
         <div class="food-container">
 
             <div class="food-card">
+
                 <h3>Popcorn</h3>
+
                 <p>Rs. 300</p>
+
             </div>
 
             <div class="food-card">
+
                 <h3>Cold Drinks</h3>
+
                 <p>Rs. 100</p>
+
             </div>
 
             <div class="food-card">
+
                 <h3>Water</h3>
+
                 <p>Rs. 70</p>
+
             </div>
 
         </div>
@@ -146,32 +190,56 @@
     </section>
 
 
-    <!-- ABOUT SECTION -->
-    <section class="about-section" id="about">
+    <!-- =================================
+         6. ABOUT CINESPHERE
+    ================================== -->
 
-        <h2>About CineSphere</h2>
+    <section id="about">
 
-        <p>
-            Your destination for entertainment, comfort
-            and unforgettable cinematic experiences.
-        </p>
+        <div class="section-heading">
+
+            <p>ABOUT US</p>
+
+            <h2>Welcome to CineSphere</h2>
+
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                CineSphere is a Smart Cinema Management System
+                designed to make movie discovery and cinema
+                management easier.
+            </p>
+
+            <p>
+                Explore movies, discover different genres and
+                enjoy a premium cinema experience.
+            </p>
+
+        </div>
 
     </section>
 
 
-    <!-- FOOTER -->
-    <footer>
+    <!-- =================================
+         7. FOOTER
+    ================================== -->
 
-        <h2>CINESPHERE</h2>
+    <footer class="footer">
+
+        <h2>CINE<span>SPHERE</span></h2>
 
         <p>
+            Discover Movies. Enjoy Your Experience.
+        </p>
+
+        <p class="copyright">
             © 2026 CineSphere. All Rights Reserved.
         </p>
 
     </footer>
 
-
-    <script src="script.js"></script>
 
 </body>
 </html>
