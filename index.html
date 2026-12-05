@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,8 +19,9 @@
         <a href="#food">Food & Drinks</a>
         <a href="#about">About</a>
         <a href="#my-bookings">My Bookings</a>
-       <a href="https://shifafatiyma19-ux.github.io/CineSphere/admin.html">
-    Admin Panel</a>
+        <a href="https://shifafatiyma19-ux.github.io/CineSphere/admin.html">
+            Admin Panel
+        </a>
     </nav>
 </header>
 
@@ -34,6 +36,7 @@
 
 <section class="section" id="categories">
     <h2 class="section-title">Explore Categories</h2>
+
     <div class="category-buttons" id="category-buttons">
         <button class="category-btn active" data-category="All">All Movies</button>
         <button class="category-btn" data-category="Action & Adventure">Action & Adventure</button>
@@ -49,6 +52,7 @@
         <h2 class="section-title">Now Showing</h2>
         <input type="search" id="movie-search" placeholder="Search movies...">
     </div>
+
     <div class="movie-container" id="movie-container"></div>
 </section>
 
@@ -85,9 +89,12 @@
     <p>© 2026 CineSphere. All rights reserved.</p>
 </footer>
 
+<!-- BOOKING MODAL -->
 <div class="modal" id="booking-modal">
     <div class="modal-content">
+
         <button class="close-modal" id="close-modal">&times;</button>
+
         <h2 id="booking-movie-title">Book Movie</h2>
         <p id="booking-movie-price" class="gold-text"></p>
 
@@ -96,6 +103,21 @@
 
         <label for="customer-phone">Phone Number</label>
         <input type="tel" id="customer-phone" placeholder="03XXXXXXXXX">
+
+        <!-- NEW: BRANCH SELECTION -->
+        <label for="branch-select">Select Cinema Branch</label>
+        <select id="branch-select">
+            <option value="">Choose a Branch</option>
+            <option value="1">Branch 1</option>
+            <option value="2">Branch 2</option>
+            <option value="3">Branch 3</option>
+        </select>
+
+        <!-- NEW: CINEMA HALL SELECTION -->
+        <label for="hall-select">Select Cinema Hall</label>
+        <select id="hall-select" disabled>
+            <option value="">Select a Branch First</option>
+        </select>
 
         <label for="booking-date">Booking Date</label>
         <input type="date" id="booking-date">
@@ -111,7 +133,10 @@
         <h3>Select Your Seats</h3>
         <div class="screen">SCREEN</div>
         <div id="seat-container" class="seat-container"></div>
-        <p class="seat-legend">Available = White | Selected = Gold | Booked = Grey</p>
+
+        <p class="seat-legend">
+            Available = White | Selected = Gold | Booked = Grey
+        </p>
 
         <h3>Food & Drinks</h3>
         <div id="booking-food" class="booking-food"></div>
@@ -125,10 +150,13 @@
         <button class="gold-button full-button" id="confirm-booking">
             Confirm Booking
         </button>
+
         <p id="booking-message" class="message"></p>
+
     </div>
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
