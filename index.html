@@ -25,127 +25,295 @@
     </nav>
 </header>
 
+
+<!-- HOME SECTION -->
+
 <section class="hero" id="home">
     <div class="hero-content">
         <p class="hero-subtitle">WELCOME TO CINEMASPHERE</p>
+
         <h1>Experience Movies<br>Like Never Before</h1>
-        <p>Book your favourite movie, choose your seat and enjoy the show.</p>
-        <a href="#movies" class="hero-button">Explore Movies</a>
+
+        <p>
+            Book your favourite movie, choose your seat
+            and enjoy the show.
+        </p>
+
+        <a href="#movies" class="hero-button">
+            Explore Movies
+        </a>
     </div>
 </section>
 
+
+<!-- CATEGORIES SECTION -->
+
 <section class="section" id="categories">
+
     <h2 class="section-title">Explore Categories</h2>
 
     <div class="category-buttons" id="category-buttons">
-        <button class="category-btn active" data-category="All">All Movies</button>
-        <button class="category-btn" data-category="Action & Adventure">Action & Adventure</button>
-        <button class="category-btn" data-category="Comedy">Comedy</button>
-        <button class="category-btn" data-category="Animation & Family">Animation & Family</button>
-        <button class="category-btn" data-category="Drama & Romance">Drama & Romance</button>
-        <button class="category-btn" data-category="Thriller, Crime & Mystery">Thriller & Mystery</button>
+
+        <button class="category-btn active" data-category="All">
+            All Movies
+        </button>
+
+        <button class="category-btn" data-category="Action & Adventure">
+            Action & Adventure
+        </button>
+
+        <button class="category-btn" data-category="Comedy">
+            Comedy
+        </button>
+
+        <button class="category-btn" data-category="Animation & Family">
+            Animation & Family
+        </button>
+
+        <button class="category-btn" data-category="Drama & Romance">
+            Drama & Romance
+        </button>
+
+        <button class="category-btn" data-category="Thriller, Crime & Mystery">
+            Thriller & Mystery
+        </button>
+
     </div>
 </section>
 
+
+<!-- MOVIES SECTION -->
+
 <section class="section" id="movies">
+
     <div class="section-heading">
+
         <h2 class="section-title">Now Showing</h2>
-        <input type="search" id="movie-search" placeholder="Search movies...">
+
+        <input
+            type="search"
+            id="movie-search"
+            placeholder="Search movies..."
+        >
+
     </div>
 
     <div class="movie-container" id="movie-container"></div>
+
 </section>
+
+
+<!-- UPCOMING MOVIES -->
 
 <section class="section upcoming-section">
+
     <h2 class="section-title">Coming Soon</h2>
+
     <div id="upcoming-container" class="movie-container"></div>
+
 </section>
+
+
+<!-- FOOD SECTION -->
 
 <section class="section" id="food">
+
     <h2 class="section-title">Food & Drinks</h2>
-    <p class="section-description">Make your movie experience even better.</p>
+
+    <p class="section-description">
+        Make your movie experience even better.
+    </p>
+
     <div class="food-container" id="food-container"></div>
+
 </section>
 
+
+<!-- ABOUT SECTION -->
+
 <section class="section about-section" id="about">
+
     <h2 class="section-title">About CineSphere</h2>
+
     <p>
         CineSphere is a smart cinema management system designed to make
         movie booking simple and convenient. Explore movies, select seats,
         order refreshments and manage your bookings in one place.
     </p>
+
 </section>
+
+
+<!-- MY BOOKINGS SECTION -->
 
 <section class="section" id="my-bookings">
+
     <h2 class="section-title">My Bookings</h2>
-    <input type="text" id="booking-search" placeholder="Enter your phone number">
-    <button class="gold-button" id="find-bookings">Find Bookings</button>
+
+    <input
+        type="text"
+        id="booking-search"
+        placeholder="Enter your phone number"
+    >
+
+    <button class="gold-button" id="find-bookings">
+        Find Bookings
+    </button>
+
     <div id="booking-history" class="booking-history"></div>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
+
     <h2>Cine<span>Sphere</span></h2>
+
     <p>Where every movie becomes an experience.</p>
+
     <p>© 2026 CineSphere. All rights reserved.</p>
+
 </footer>
 
+
 <!-- BOOKING MODAL -->
+
 <div class="modal" id="booking-modal">
+
     <div class="modal-content">
 
-        <button class="close-modal" id="close-modal">&times;</button>
+        <button class="close-modal" id="close-modal">
+            &times;
+        </button>
 
         <h2 id="booking-movie-title">Book Movie</h2>
+
         <p id="booking-movie-price" class="gold-text"></p>
 
+
+        <!-- CUSTOMER DETAILS -->
+
         <label for="customer-name">Your Name</label>
-        <input type="text" id="customer-name" placeholder="Enter your name">
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter your name"
+        >
+
 
         <label for="customer-phone">Phone Number</label>
-        <input type="tel" id="customer-phone" placeholder="03XXXXXXXXX">
 
-        <!-- NEW: BRANCH SELECTION -->
-        <label for="branch-select">Select Cinema Branch</label>
-        <select id="branch-select">
-            <option value="">Choose a Branch</option>
-            <option value="1">Branch 1</option>
-            <option value="2">Branch 2</option>
-            <option value="3">Branch 3</option>
-        </select>
+        <input
+            type="tel"
+            id="customer-phone"
+            placeholder="03XXXXXXXXX"
+        >
 
-        <!-- NEW: CINEMA HALL SELECTION -->
-        <label for="hall-select">Select Cinema Hall</label>
-        <select id="hall-select" disabled>
-            <option value="">Select a Branch First</option>
-        </select>
+
+        <!-- BOOKING DATE -->
 
         <label for="booking-date">Booking Date</label>
+
         <input type="date" id="booking-date">
 
-        <label for="show-time">Show Time</label>
-        <select id="show-time">
-            <option value="11:00 AM">11:00 AM</option>
-            <option value="02:00 PM">02:00 PM</option>
-            <option value="05:00 PM">05:00 PM</option>
-            <option value="08:00 PM">08:00 PM</option>
+
+        <!-- NEW: BRANCH SELECTION -->
+
+        <label for="branch-select">
+            Select Cinema Branch
+        </label>
+
+        <select id="branch-select">
+
+            <option value="">Choose a Branch</option>
+
+            <option value="1">Branch 1</option>
+
+            <option value="2">Branch 2</option>
+
+            <option value="3">Branch 3</option>
+
         </select>
 
+
+        <!-- NEW: HALL SELECTION -->
+
+        <label for="hall-select">
+            Select Cinema Hall
+        </label>
+
+        <select id="hall-select" disabled>
+
+            <option value="">
+                Select a Branch First
+            </option>
+
+        </select>
+
+
+        <!-- SHOW TIME -->
+
+        <label for="show-time">Show Time</label>
+
+        <select id="show-time">
+
+            <option value="11:00 AM">11:00 AM</option>
+
+            <option value="02:00 PM">02:00 PM</option>
+
+            <option value="05:00 PM">05:00 PM</option>
+
+            <option value="08:00 PM">08:00 PM</option>
+
+        </select>
+
+
+        <!-- SEAT SELECTION -->
+
         <h3>Select Your Seats</h3>
+
         <div class="screen">SCREEN</div>
+
         <div id="seat-container" class="seat-container"></div>
 
         <p class="seat-legend">
             Available = White | Selected = Gold | Booked = Grey
         </p>
 
+
+        <!-- FOOD SELECTION -->
+
         <h3>Food & Drinks</h3>
+
         <div id="booking-food" class="booking-food"></div>
 
+
+        <!-- BILLING -->
+
         <div class="total-box">
-            <p>Ticket Total: Rs. <span id="ticket-total">0</span></p>
-            <p>Food Total: Rs. <span id="food-total">0</span></p>
-            <h3>Grand Total: Rs. <span id="grand-total">0</span></h3>
+
+            <p>
+                Ticket Total: Rs.
+                <span id="ticket-total">0</span>
+            </p>
+
+            <p>
+                Food Total: Rs.
+                <span id="food-total">0</span>
+            </p>
+
+            <h3>
+                Grand Total: Rs.
+                <span id="grand-total">0</span>
+            </h3>
+
         </div>
+
+
+        <!-- CONFIRM BOOKING -->
 
         <button class="gold-button full-button" id="confirm-booking">
             Confirm Booking
@@ -154,7 +322,11 @@
         <p id="booking-message" class="message"></p>
 
     </div>
+
 </div>
+
+
+<!-- JAVASCRIPT -->
 
 <script src="script.js"></script>
 
