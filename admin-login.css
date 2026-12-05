@@ -1,0 +1,121 @@
+
+/* ==============================
+   CineSphere Admin Login
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #100D24;
+    color: #F5F0E8;
+    min-height: 100vh;
+}
+/* Main Container */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+/* Login Card */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #1C1735;
+    padding: 40px 32px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+/* Logo */
+.login-card h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: #F5F0E8;
+}
+.login-card h1 span {
+    color: #D4AF37;
+}
+.subtitle {
+    text-align: center;
+    color: #D4AF37;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+/* Form */
+#admin-login-form {
+    display: flex;
+    flex-direction: column;
+}
+#admin-login-form label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+#admin-login-form input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 22px;
+    border: 1px solid #393252;
+    border-radius: 7px;
+    outline: none;
+    background: #100D24;
+    color: #F5F0E8;
+    font-size: 14px;
+}
+#admin-login-form input:focus {
+    border-color: #D4AF37;
+}
+#admin-login-form input::placeholder {
+    color: #9992AA;
+}
+/* Login Button */
+#admin-login-form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #D4AF37;
+    color: #100D24;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#admin-login-form button:hover {
+    background: #E8C85A;
+    transform: translateY(-2px);
+}
+/* Login Message */
+#login-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+/* Back Link */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #D4AF37;
+    text-decoration: none;
+    font-size: 13px;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+    .login-card h1 {
+        font-size: 27px;
+    }
+}
