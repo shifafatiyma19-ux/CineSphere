@@ -2,6 +2,17 @@
 /* =================================
    BRANCH & CINEMA HALL SELECTION
 ================================= */
+:root {
+    --background: #100D24;
+    --card: #1C1735;
+    --gold: #D4AF37;
+    --text: #F5F0E8;
+    --muted: #B9B2C9;
+}
+body {
+    background-color: var(--background);
+    color: var(--text);
+}
 
 #branch-select,
 #hall-select {
