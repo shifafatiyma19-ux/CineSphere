@@ -1,376 +1,664 @@
+"use strict";
 
 /* =========================================
    CINESPHERE ADMIN PANEL
-   Shared Storage with Customer Website
+   Shared LocalStorage with Customer Website
 ========================================= */
 
-const initialMovies = [
-    {id:"m1",name:"Avengers: Endgame",category:"Action & Adventure",price:1400,image:"Avengers_Endgame_poster.jpg",status:"Now Showing"},
-    {id:"m2",name:"Avengers: Infinity War",category:"Action & Adventure",price:1400,image:"Avengers_INFINETE WAR_poster.jpg",status:"Now Showing"},
-    {id:"m3",name:"Fast X",category:"Action & Adventure",price:1400,image:"fast X.webp",status:"Now Showing"},
-    {id:"m4",name:"Fast & Furious",category:"Action & Adventure",price:1400,image:"FAST AND FURIOUS.jpg",status:"Now Showing"},
-    {id:"m5",name:"PK",category:"Comedy",price:900,image:"PK.jpeg",status:"Now Showing"},
-    {id:"m6",name:"3 Idiots",category:"Comedy",price:900,image:"3 idiots.webp",status:"Now Showing"},
-    {id:"m7",name:"Baby's Day Out",category:"Comedy",price:900,image:"babysdaysout.jpeg",status:"Now Showing"},
-    {id:"m8",name:"Hera Pheri",category:"Comedy",price:900,image:"hera pheri.webp",status:"Now Showing"},
-    {id:"m9",name:"The Lion King",category:"Animation & Family",price:1000,image:"the lion king.webp",status:"Now Showing"},
-    {id:"m10",name:"Coco",category:"Animation & Family",price:1000,image:"coco.webp",status:"Now Showing"},
-    {id:"m11",name:"Zootopia",category:"Animation & Family",price:1000,image:"zootopia.webp",status:"Now Showing"},
-    {id:"m12",name:"Tangled",category:"Animation & Family",price:1000,image:"tangled.webp",status:"Now Showing"},
-    {id:"m13",name:"Haq",category:"Drama & Romance",price:1200,image:"haq.jpg",status:"Now Showing"},
-    {id:"m14",name:"Be With You",category:"Drama & Romance",price:1200,image:"be with you.jpg",status:"Now Showing"},
-    {id:"m15",name:"Jab We Met",category:"Drama & Romance",price:1200,image:"jab we met.jpg",status:"Now Showing"},
-    {id:"m16",name:"20th Century Girl",category:"Drama & Romance",price:1200,image:"20th century girl.webp",status:"Now Showing"},
-    {id:"m17",name:"Mirzapur",category:"Thriller, Crime & Mystery",price:1100,image:"mirzapur.jpg",status:"Now Showing"},
-    {id:"m18",name:"Drishyam",category:"Thriller, Crime & Mystery",price:1100,image:"drishyam.webp",status:"Now Showing"},
-    {id:"m19",name:"Train to Busan",category:"Thriller, Crime & Mystery",price:1100,image:"train to busan.webp",status:"Now Showing"},
-    {id:"m20",name:"The Colony",category:"Thriller, Crime & Mystery",price:1100,image:"the colony.avif",status:"Now Showing"},
-    {id:"m21",name:"Avengers: Doomsday",category:"Action & Adventure",price:1400,image:"doomsday.webp",status:"Upcoming"}
-];
+const MOVIES_KEY = "cine_movies";
+const FOOD_KEY = "cine_food";
+const BOOKINGS_KEY = "cine_bookings";
 
-const initialFood = [
-    {id:"f1",name:"Salty Popcorn",price:300},
-    {id:"f2",name:"Caramel Popcorn",price:300},
-    {id:"f3",name:"Salty Caramel Popcorn",price:300},
-    {id:"f4",name:"Coke",price:100},
-    {id:"f5",name:"Sprite",price:100},
-    {id:"f6",name:"Dew",price:100},
-    {id:"f7",name:"Water",price:70}
-];
+/* =========================================
+   LOCAL STORAGE FUNCTIONS
+========================================= */
 
-/* STORAGE */
-
-function getData(key, fallback) {
+function getData(key) {
     try {
         const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : fallback;
+        return data ? JSON.parse(data) : [];
     } catch (error) {
-        console.error("Storage error:", error);
-        return fallback;
+        console.error("Storage reading error:", error);
+        return [];
     }
 }
 
 function saveData(key, data) {
-    localStorage.setItem(key, JSON.stringify(data));
+    try {
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+    } catch (error) {
+        console.error("Storage saving error:", error);
+        showMessage("Unable to save data. Please check browser storage.", "error");
+        return false;
+    }
 }
 
-if (localStorage.getItem("cine_movies") === null) {
-    saveData("cine_movies", initialMovies);
+function getMovies() {
+    return getData(MOVIES_KEY);
 }
 
-if (localStorage.getItem("cine_food") === null) {
-    saveData("cine_food", initialFood);
+function getFood() {
+    return getData(FOOD_KEY);
 }
 
-if (localStorage.getItem("cine_bookings") === null) {
-    saveData("cine_bookings", []);
+function getBookings() {
+    return getData(BOOKINGS_KEY);
 }
 
-/* ELEMENTS */
-
-const movieForm = document.getElementById("movie-form");
-const movieTable = document.getElementById("movie-table");
-const foodTable = document.getElementById("food-table");
-const bookingTable = document.getElementById("booking-table");
-
-let movies = [];
-let foodItems = [];
-let bookings = [];
-
-/* SECURITY HELPER */
+/* =========================================
+   HTML SECURITY HELPER
+========================================= */
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-    })[char]);
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
 }
 
-function showMessage(message) {
-    document.getElementById("admin-message").textContent = message;
+/* =========================================
+   ADMIN MESSAGE
+========================================= */
+
+function showMessage(message, type = "success") {
+    const messageBox = document.getElementById("admin-message");
+
+    if (!messageBox) return;
+
+    messageBox.textContent = message;
+    messageBox.className = "admin-message " + type;
 }
 
-/* DASHBOARD */
+/* =========================================
+   DASHBOARD STATISTICS
+========================================= */
 
 function updateDashboard() {
-    movies = getData("cine_movies", initialMovies);
-    bookings = getData("cine_bookings", []);
+    const movies = getMovies();
+    const bookings = getBookings();
 
-    const confirmed = bookings.filter(
-        booking => booking.status === "Confirmed"
-    );
+    const totalMovies = document.getElementById("total-movies");
+    const totalBookings = document.getElementById("total-bookings");
+    const confirmedBookings = document.getElementById("confirmed-bookings");
+    const totalRevenue = document.getElementById("total-revenue");
 
-    const revenue = confirmed.reduce(
-        (sum, booking) => sum + Number(booking.total || 0), 0
-    );
+    const confirmed = bookings.filter(function (booking) {
+        return booking.status === "Confirmed";
+    });
 
-    document.getElementById("total-movies").textContent = movies.length;
-    document.getElementById("total-bookings").textContent = bookings.length;
-    document.getElementById("confirmed-bookings").textContent = confirmed.length;
-    document.getElementById("total-revenue").textContent =
-        "Rs. " + revenue.toLocaleString("en-PK");
+    const revenue = confirmed.reduce(function (total, booking) {
+        return total + Number(booking.total || 0);
+    }, 0);
+
+    if (totalMovies) {
+        totalMovies.textContent = movies.length;
+    }
+
+    if (totalBookings) {
+        totalBookings.textContent = bookings.length;
+    }
+
+    if (confirmedBookings) {
+        confirmedBookings.textContent = confirmed.length;
+    }
+
+    if (totalRevenue) {
+        totalRevenue.textContent = "Rs. " + revenue.toLocaleString("en-PK");
+    }
 }
 
-/* MOVIE MANAGEMENT */
+/* =========================================
+   RENDER MOVIES
+========================================= */
 
 function renderMovies() {
-    movies = getData("cine_movies", initialMovies);
+    const movieTable = document.getElementById("movie-table");
 
-    if (!movies.length) {
-        movieTable.innerHTML =
-            '<tr><td colspan="5">No movies available.</td></tr>';
+    if (!movieTable) return;
+
+    const movies = getMovies();
+
+    if (movies.length === 0) {
+        movieTable.innerHTML = `
+            <tr>
+                <td colspan="5">No movies available.</td>
+            </tr>
+        `;
         return;
     }
 
-    movieTable.innerHTML = movies.map(movie => `
-        <tr>
-            <td>${escapeHTML(movie.name)}</td>
-            <td>${escapeHTML(movie.category)}</td>
-            <td>Rs. ${Number(movie.price)}</td>
-            <td>${escapeHTML(movie.status)}</td>
-            <td>
-                <button class="edit-button"
-                    onclick="editMovie('${escapeHTML(movie.id)}')">
-                    Edit
-                </button>
-                <button class="delete-button"
-                    onclick="deleteMovie('${escapeHTML(movie.id)}')">
-                    Delete
-                </button>
-            </td>
-        </tr>
-    `).join("");
+    movieTable.innerHTML = movies.map(function (movie) {
+        return `
+            <tr>
+                <td>${escapeHTML(movie.name)}</td>
+                <td>${escapeHTML(movie.category)}</td>
+                <td>Rs. ${Number(movie.price || 0).toLocaleString("en-PK")}</td>
+                <td>${escapeHTML(movie.status)}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="edit-btn"
+                        data-action="edit-movie"
+                        data-id="${escapeHTML(movie.id)}">
+                        Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-btn"
+                        data-action="delete-movie"
+                        data-id="${escapeHTML(movie.id)}">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
 }
+
+/* =========================================
+   RESET MOVIE FORM
+========================================= */
 
 function resetMovieForm() {
-    movieForm.reset();
+    const form = document.getElementById("movie-form");
+
+    if (!form) return;
+
+    form.reset();
+
     document.getElementById("movie-id").value = "";
-    document.getElementById("save-movie").textContent = "Add Movie";
+    document.getElementById("save-movie").textContent = "Save Movie";
 }
 
-function editMovie(id) {
-    movies = getData("cine_movies", initialMovies);
+/* =========================================
+   ADD OR UPDATE MOVIE
+========================================= */
 
-    const movie = movies.find(item => item.id === id);
-    if (!movie) return;
-
-    document.getElementById("movie-id").value = movie.id;
-    document.getElementById("movie-name").value = movie.name;
-    document.getElementById("movie-category").value = movie.category;
-    document.getElementById("movie-price").value = movie.price;
-    document.getElementById("movie-image").value = movie.image;
-    document.getElementById("movie-status").value = movie.status;
-
-    document.getElementById("save-movie").textContent = "Update Movie";
-
-    movieForm.scrollIntoView({behavior:"smooth"});
-}
-
-function deleteMovie(id) {
-    if (!confirm("Are you sure you want to delete this movie?")) {
-        return;
-    }
-
-    movies = getData("cine_movies", initialMovies);
-    movies = movies.filter(movie => movie.id !== id);
-
-    saveData("cine_movies", movies);
-
-    renderMovies();
-    updateDashboard();
-    showMessage("Movie deleted successfully.");
-}
-
-movieForm.addEventListener("submit", function(event) {
+function saveMovie(event) {
     event.preventDefault();
 
-    movies = getData("cine_movies", initialMovies);
-
-    const id = document.getElementById("movie-id").value;
+    const id = document.getElementById("movie-id").value.trim();
     const name = document.getElementById("movie-name").value.trim();
     const category = document.getElementById("movie-category").value;
     const price = Number(document.getElementById("movie-price").value);
     const image = document.getElementById("movie-image").value.trim();
     const status = document.getElementById("movie-status").value;
 
-    if (!name || !image || !Number.isFinite(price) || price <= 0) {
-        showMessage("Please enter valid movie details.");
+    if (!name || !category || !image || !status) {
+        showMessage("Please complete all movie fields.", "error");
         return;
     }
 
-    const movieData = {
-        id: id || "m" + Date.now(),
-        name,
-        category,
-        price,
-        image,
-        status
-    };
-
-    if (id) {
-        movies = movies.map(movie =>
-            movie.id === id ? movieData : movie
-        );
-        showMessage("Movie updated successfully.");
-    } else {
-        movies.push(movieData);
-        showMessage("New movie added successfully.");
+    if (!Number.isFinite(price) || price <= 0) {
+        showMessage("Please enter a valid movie price.", "error");
+        return;
     }
 
-    saveData("cine_movies", movies);
+    const movies = getMovies();
+
+    if (id) {
+        const index = movies.findIndex(function (movie) {
+            return String(movie.id) === id;
+        });
+
+        if (index === -1) {
+            showMessage("Movie not found.", "error");
+            return;
+        }
+
+        movies[index] = {
+            ...movies[index],
+            name: name,
+            category: category,
+            price: price,
+            image: image,
+            status: status
+        };
+
+        if (!saveData(MOVIES_KEY, movies)) return;
+
+        showMessage("Movie updated successfully!");
+    } else {
+        const newMovie = {
+            id: "m" + Date.now(),
+            name: name,
+            category: category,
+            price: price,
+            image: image,
+            status: status
+        };
+
+        movies.push(newMovie);
+
+        if (!saveData(MOVIES_KEY, movies)) return;
+
+        showMessage("New movie added successfully!");
+    }
+
+    resetMovieForm();
+    renderMovies();
+    updateDashboard();
+}
+
+/* =========================================
+   EDIT MOVIE
+========================================= */
+
+function editMovie(id) {
+    const movies = getMovies();
+
+    const movie = movies.find(function (item) {
+        return String(item.id) === String(id);
+    });
+
+    if (!movie) {
+        showMessage("Movie not found.", "error");
+        return;
+    }
+
+    document.getElementById("movie-id").value = movie.id;
+    document.getElementById("movie-name").value = movie.name || "";
+    document.getElementById("movie-category").value = movie.category || "";
+    document.getElementById("movie-price").value = movie.price || "";
+    document.getElementById("movie-image").value = movie.image || "";
+    document.getElementById("movie-status").value = movie.status || "Now Showing";
+
+    document.getElementById("save-movie").textContent = "Update Movie";
+
+    document.getElementById("movie-form").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+/* =========================================
+   DELETE MOVIE
+========================================= */
+
+function deleteMovie(id) {
+    const movies = getMovies();
+
+    const movie = movies.find(function (item) {
+        return String(item.id) === String(id);
+    });
+
+    if (!movie) {
+        showMessage("Movie not found.", "error");
+        return;
+    }
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete " + movie.name + "?"
+    );
+
+    if (!confirmed) return;
+
+    const updatedMovies = movies.filter(function (item) {
+        return String(item.id) !== String(id);
+    });
+
+    if (!saveData(MOVIES_KEY, updatedMovies)) return;
 
     renderMovies();
     updateDashboard();
-    resetMovieForm();
-});
 
-document.getElementById("reset-movie")
-    .addEventListener("click", resetMovieForm);
-
-/* FOOD MANAGEMENT */
-
-function renderFood() {
-    foodItems = getData("cine_food", initialFood);
-
-    foodTable.innerHTML = foodItems.map(item => `
-        <tr>
-            <td>${escapeHTML(item.name)}</td>
-            <td>Rs. ${Number(item.price)}</td>
-            <td>
-                <input
-                    type="number"
-                    min="1"
-                    id="price-${escapeHTML(item.id)}"
-                    value="${Number(item.price)}"
-                >
-                <button class="edit-button"
-                    onclick="updateFoodPrice('${escapeHTML(item.id)}')">
-                    Update
-                </button>
-            </td>
-        </tr>
-    `).join("");
+    showMessage("Movie deleted successfully!");
 }
 
-function updateFoodPrice(id) {
-    foodItems = getData("cine_food", initialFood);
+/* =========================================
+   RENDER FOOD ITEMS
+========================================= */
 
-    const input = document.getElementById("price-" + id);
-    const newPrice = Number(input.value);
+function renderFood() {
+    const foodTable = document.getElementById("food-table");
 
-    if (!Number.isFinite(newPrice) || newPrice <= 0) {
-        showMessage("Please enter a valid food price.");
+    if (!foodTable) return;
+
+    const foodItems = getFood();
+
+    if (foodItems.length === 0) {
+        foodTable.innerHTML = `
+            <tr>
+                <td colspan="3">No food items available.</td>
+            </tr>
+        `;
         return;
     }
 
-    foodItems = foodItems.map(item =>
-        item.id === id ? {...item, price:newPrice} : item
-    );
+    foodTable.innerHTML = foodItems.map(function (food) {
+        return `
+            <tr>
+                <td>${escapeHTML(food.name)}</td>
+                <td>Rs. ${Number(food.price || 0).toLocaleString("en-PK")}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="edit-btn"
+                        data-action="edit-food"
+                        data-id="${escapeHTML(food.id)}">
+                        Edit Price
+                    </button>
 
-    saveData("cine_food", foodItems);
-
-    renderFood();
-    showMessage("Food price updated successfully.");
+                    <button
+                        type="button"
+                        class="delete-btn"
+                        data-action="delete-food"
+                        data-id="${escapeHTML(food.id)}">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
 }
 
-/* CUSTOMER BOOKINGS */
+/* =========================================
+   EDIT FOOD PRICE
+========================================= */
 
-function renderBookings() {
-    bookings = getData("cine_bookings", []);
+function editFood(id) {
+    const foodItems = getFood();
 
-    const searchInput = document.getElementById("booking-search");
-    const query = searchInput.value.toLowerCase().trim();
+    const food = foodItems.find(function (item) {
+        return String(item.id) === String(id);
+    });
 
-    const filtered = bookings.filter(booking => {
-        return [
+    if (!food) {
+        showMessage("Food item not found.", "error");
+        return;
+    }
+
+    const newPrice = window.prompt(
+        "Enter new price for " + food.name,
+        food.price
+    );
+
+    if (newPrice === null) return;
+
+    const price = Number(newPrice);
+
+    if (!Number.isFinite(price) || price <= 0) {
+        showMessage("Please enter a valid price.", "error");
+        return;
+    }
+
+    food.price = price;
+
+    if (!saveData(FOOD_KEY, foodItems)) return;
+
+    renderFood();
+    showMessage("Food price updated successfully!");
+}
+
+/* =========================================
+   DELETE FOOD ITEM
+========================================= */
+
+function deleteFood(id) {
+    const foodItems = getFood();
+
+    const food = foodItems.find(function (item) {
+        return String(item.id) === String(id);
+    });
+
+    if (!food) {
+        showMessage("Food item not found.", "error");
+        return;
+    }
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete " + food.name + "?"
+    );
+
+    if (!confirmed) return;
+
+    const updatedFood = foodItems.filter(function (item) {
+        return String(item.id) !== String(id);
+    });
+
+    if (!saveData(FOOD_KEY, updatedFood)) return;
+
+    renderFood();
+    showMessage("Food item deleted successfully!");
+}
+
+/* =========================================
+   RENDER BOOKINGS
+========================================= */
+
+function renderBookings(searchTerm = "") {
+    const bookingTable = document.getElementById("booking-table");
+
+    if (!bookingTable) return;
+
+    const bookings = getBookings();
+
+    const search = searchTerm.trim().toLowerCase();
+
+    const filteredBookings = bookings.filter(function (booking) {
+        const searchableText = [
             booking.bookingId,
+            booking.id,
             booking.customerName,
             booking.customerPhone,
             booking.movieTitle
-        ].some(value =>
-            String(value || "").toLowerCase().includes(query)
-        );
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(search);
     });
 
-    if (!filtered.length) {
-        bookingTable.innerHTML =
-            '<tr><td colspan="8">No bookings found.</td></tr>';
+    if (filteredBookings.length === 0) {
+        bookingTable.innerHTML = `
+            <tr>
+                <td colspan="9">No bookings found.</td>
+            </tr>
+        `;
         return;
     }
 
-    bookingTable.innerHTML = filtered.map(booking => `
-        <tr>
-            <td>${escapeHTML(booking.bookingId)}</td>
-            <td>
-                ${escapeHTML(booking.customerName)}
-                <br>
-                ${escapeHTML(booking.customerPhone)}
-            </td>
-            <td>${escapeHTML(booking.movieTitle)}</td>
-            <td>
-                ${escapeHTML(booking.date)}
-                <br>
-                ${escapeHTML(booking.time)}
-            </td>
-            <td>
-                ${(Array.isArray(booking.seats) ? booking.seats : [])
-                    .map(seat => escapeHTML(seat)).join(", ")}
-            </td>
-            <td>Rs. ${Number(booking.total || 0)}</td>
-            <td>${escapeHTML(booking.status)}</td>
-            <td>
-                ${booking.status === "Confirmed" ? `
-                    <button class="cancel-button"
-                        onclick="cancelBooking('${escapeHTML(booking.bookingId)}')">
-                        Cancel
-                    </button>
-                ` : "—"}
-            </td>
-        </tr>
-    `).join("");
+    bookingTable.innerHTML = filteredBookings.map(function (booking) {
+        const bookingId = booking.bookingId || booking.id || "N/A";
+
+        const seats = Array.isArray(booking.seats)
+            ? booking.seats.join(", ")
+            : "N/A";
+
+        const isCancelled = booking.status === "Cancelled";
+
+        return `
+            <tr>
+                <td>${escapeHTML(bookingId)}</td>
+
+                <td>
+                    ${escapeHTML(booking.customerName || "N/A")}
+                    <br>
+                    ${escapeHTML(booking.customerPhone || "")}
+                </td>
+
+                <td>${escapeHTML(booking.movieTitle || "N/A")}</td>
+
+                <td>${escapeHTML(booking.date || "N/A")}</td>
+
+                <td>${escapeHTML(booking.time || "N/A")}</td>
+
+                <td>${escapeHTML(seats)}</td>
+
+                <td>
+                    Rs. ${Number(booking.total || 0).toLocaleString("en-PK")}
+                </td>
+
+                <td>${escapeHTML(booking.status || "Pending")}</td>
+
+                <td>
+                    ${
+                        isCancelled
+                            ? "Cancelled"
+                            : `
+                                <button
+                                    type="button"
+                                    class="cancel-btn"
+                                    data-action="cancel-booking"
+                                    data-id="${escapeHTML(bookingId)}">
+                                    Cancel
+                                </button>
+                            `
+                    }
+                </td>
+            </tr>
+        `;
+    }).join("");
 }
+
+/* =========================================
+   CANCEL BOOKING
+========================================= */
 
 function cancelBooking(id) {
-    if (!confirm("Are you sure you want to cancel this booking?")) {
+    const bookings = getBookings();
+
+    const bookingIndex = bookings.findIndex(function (booking) {
+        return String(booking.bookingId || booking.id) === String(id);
+    });
+
+    if (bookingIndex === -1) {
+        showMessage("Booking not found.", "error");
         return;
     }
 
-    bookings = getData("cine_bookings", []);
+    if (bookings[bookingIndex].status === "Cancelled") {
+        showMessage("This booking is already cancelled.", "error");
+        return;
+    }
 
-    bookings = bookings.map(booking =>
-        booking.bookingId === id
-            ? {...booking, status:"Cancelled"}
-            : booking
+    const confirmed = window.confirm(
+        "Are you sure you want to cancel booking " + id + "?"
     );
 
-    saveData("cine_bookings", bookings);
+    if (!confirmed) return;
 
-    renderBookings();
+    bookings[bookingIndex].status = "Cancelled";
+
+    if (!saveData(BOOKINGS_KEY, bookings)) return;
+
+    const searchInput = document.getElementById("booking-search");
+
+    renderBookings(searchInput ? searchInput.value : "");
     updateDashboard();
 
-    showMessage("Booking cancelled successfully.");
+    showMessage(
+        "Booking cancelled. Its record has been retained."
+    );
 }
 
-document.getElementById("booking-search")
-    .addEventListener("input", renderBookings);
+/* =========================================
+   TABLE BUTTON EVENTS
+========================================= */
 
-/* CROSS-PAGE STORAGE REFRESH */
+document.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-action]");
 
-window.addEventListener("storage", function(event) {
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    if (!id) return;
+
+    switch (action) {
+        case "edit-movie":
+            editMovie(id);
+            break;
+
+        case "delete-movie":
+            deleteMovie(id);
+            break;
+
+        case "edit-food":
+            editFood(id);
+            break;
+
+        case "delete-food":
+            deleteFood(id);
+            break;
+
+        case "cancel-booking":
+            cancelBooking(id);
+            break;
+    }
+});
+
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+document.getElementById("movie-form").addEventListener(
+    "submit",
+    saveMovie
+);
+
+document.getElementById("reset-movie").addEventListener(
+    "click",
+    resetMovieForm
+);
+
+document.getElementById("booking-search").addEventListener(
+    "input",
+    function () {
+        renderBookings(this.value);
+    }
+);
+
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
+
+document.getElementById("logout-btn").addEventListener(
+    "click",
+    function () {
+        const confirmed = window.confirm(
+            "Do you want to leave the Admin Dashboard?"
+        );
+
+        if (confirmed) {
+            window.location.href = "admin-login.html";
+        }
+    }
+);
+
+/* =========================================
+   STORAGE EVENT
+   Updates dashboard when another tab changes data
+========================================= */
+
+window.addEventListener("storage", function (event) {
     if (
-        ["cine_movies", "cine_food", "cine_bookings"].includes(event.key)
+        event.key === MOVIES_KEY ||
+        event.key === FOOD_KEY ||
+        event.key === BOOKINGS_KEY ||
+        event.key === null
     ) {
         renderMovies();
         renderFood();
-        renderBookings();
+
+        const searchInput = document.getElementById("booking-search");
+
+        renderBookings(searchInput ? searchInput.value : "");
         updateDashboard();
     }
 });
 
-/* INITIAL LOAD */
+/* =========================================
+   INITIAL LOAD
+========================================= */
 
 function initializeAdmin() {
     renderMovies();
