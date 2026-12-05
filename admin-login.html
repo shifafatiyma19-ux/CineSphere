@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSphere | Admin Login</title>
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+    <main class="login-container">
+        <div class="login-card">
+            <h1>Cine<span>Sphere</span></h1>
+            <p class="subtitle">ADMINISTRATOR ACCESS</p>
+            <form id="admin-login-form">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter admin username"
+                    require        >
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required        >
+                <button type="submit">Login to Dashboard</button>
+                <p id="login-message"></p>
+            </form>
+            <a href="index.html" class="back-link">
+                ← Back to Customer Website
+           </a>
+        </div>
+    </main>
+    <script src="admin-login.js"></script>
+</body>
+</html>
