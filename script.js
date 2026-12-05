@@ -1,7 +1,7 @@
 
 // ============================================
 // CINESPHERE - COMPLETE FRONTEND JAVASCRIPT
-// Branches, Halls, Movies, Food & Bookings
+// Movies, Food, Branches, Halls & Bookings
 // ============================================
 
 
@@ -83,7 +83,7 @@ const cinemaBranches = [
 ];
 
 
-// 4. LOCAL STORAGE FUNCTIONS
+// 4. LOCAL STORAGE
 
 function getData(key,fallback) {
     try {
@@ -103,9 +103,6 @@ function saveData(key,data) {
         alert("Unable to save data in this browser.");
     }
 }
-
-
-// Initialize storage
 
 if (localStorage.getItem("cine_movies") === null) {
     saveData("cine_movies",defaultMovies);
@@ -214,9 +211,6 @@ function renderMovies() {
             </div>
         `).join("")
         : "<p>No movies found.</p>";
-
-
-    // Upcoming Movies
 
     const upcoming = movies.filter(movie =>
         movie.status === "Upcoming"
@@ -363,24 +357,15 @@ function openBooking(movieId) {
     document.getElementById("booking-movie-price").textContent =
         "Ticket Price: Rs. " + selectedMovie.price;
 
-
-    // Date
-
     const dateInput = document.getElementById("booking-date");
 
     dateInput.min = getLocalDate();
     dateInput.value = getLocalDate();
 
-
-    // Customer information
-
     document.getElementById("customer-name").value = "";
     document.getElementById("customer-phone").value = "";
 
     document.getElementById("booking-message").textContent = "";
-
-
-    // Reset branch
 
     document.getElementById("branch-select").value = "";
 
@@ -389,13 +374,7 @@ function openBooking(movieId) {
 
     document.getElementById("hall-select").disabled = true;
 
-
-    // Reset showtime
-
     document.getElementById("show-time").selectedIndex = 0;
-
-
-    // Refresh booking details
 
     renderSeats();
     renderBookingFood();
@@ -406,18 +385,17 @@ function openBooking(movieId) {
 
 
 // ============================================
-// 12. GET ALREADY BOOKED SEATS
+// 12. GET BOOKED SEATS
 // ============================================
 
 function getTakenSeats() {
 
     const date = document.getElementById("booking-date").value;
-
     const time = document.getElementById("show-time").value;
 
     const {branch,hall} = getSelectedBranchAndHall();
 
-    if (!branch || !hall) {
+    if (!branch || !hall || !date || !time) {
         return [];
     }
 
@@ -425,17 +403,11 @@ function getTakenSeats() {
 
     return bookings
         .filter(booking =>
-
             booking.date === date &&
-
             booking.time === time &&
-
             booking.branchId === branch.id &&
-
             booking.hallId === hall.id &&
-
             booking.status === "Confirmed"
-
         )
         .flatMap(booking => booking.seats || []);
 }
@@ -458,31 +430,23 @@ function renderSeats() {
     const seatNames = [];
 
     for (let row=1;row<=5;row++) {
-
         for (let col=1;col<=6;col++) {
-
             seatNames.push("R"+row+"S"+col);
-
         }
     }
 
     container.innerHTML = seatNames.map(seat => {
 
         const booked = takenSeats.includes(seat);
-
         const selected = selectedSeats.includes(seat);
-
         const unavailable = !branch || !hall;
 
         return `
             <button type="button"
-
                 class="seat
                 ${booked ? "booked" : ""}
                 ${selected ? "selected" : ""}"
-
                 ${booked || unavailable ? "disabled" : ""}
-
                 onclick="toggleSeat('${seat}')">
 
                 ${seat}
@@ -495,7 +459,7 @@ function renderSeats() {
 
 
 // ============================================
-// 14. SELECT AND DESELECT SEATS
+// 14. SEAT SELECTION
 // ============================================
 
 function toggleSeat(seat) {
@@ -503,9 +467,7 @@ function toggleSeat(seat) {
     const {branch,hall} = getSelectedBranchAndHall();
 
     if (!branch || !hall) {
-
         alert("Please select a branch and hall first.");
-
         return;
     }
 
@@ -539,7 +501,6 @@ function renderBookingFood() {
     foodItems = getData("cine_food",defaultFood);
 
     document.getElementById("booking-food").innerHTML =
-
         foodItems.map(item => `
 
             <div class="booking-food-row">
@@ -550,30 +511,24 @@ function renderBookingFood() {
                 </span>
 
                 <input type="number"
-
                     min="0"
                     max="20"
                     value="0"
-
                     class="food-quantity"
-
                     data-id="${escapeHTML(item.id)}">
 
             </div>
 
         `).join("");
 
-
     document.querySelectorAll(".food-quantity").forEach(input => {
-
         input.addEventListener("input",updateTotal);
-
     });
 }
 
 
 // ============================================
-// 16. CALCULATE FOOD TOTAL
+// 16. FOOD TOTAL
 // ============================================
 
 function calculateFoodTotal() {
@@ -592,11 +547,8 @@ function calculateFoodTotal() {
         );
 
         if (item) {
-
             total += Number(item.price)*quantity;
-
         }
-
     });
 
     return total;
@@ -604,15 +556,13 @@ function calculateFoodTotal() {
 
 
 // ============================================
-// 17. TOTAL BILL CALCULATION
+// 17. BILL CALCULATION
 // ============================================
 
 function updateTotal() {
 
     const ticketTotal = selectedMovie
-
         ? selectedSeats.length * Number(selectedMovie.price)
-
         : 0;
 
     const foodTotal = calculateFoodTotal();
@@ -634,9 +584,7 @@ function updateTotal() {
 
 function confirmBooking() {
 
-    if (!selectedMovie) {
-        return;
-    }
+    if (!selectedMovie) return;
 
     const name =
         document.getElementById("customer-name").value.trim();
@@ -655,87 +603,48 @@ function confirmBooking() {
 
     const {branch,hall} = getSelectedBranchAndHall();
 
-
-    // Customer validation
-
     if (!name || !phone || !date) {
-
         message.textContent =
             "Please complete all customer details.";
-
         return;
     }
-
-
-    // Branch and hall validation
 
     if (!branch || !hall) {
-
         message.textContent =
             "Please select a branch and cinema hall.";
-
         return;
     }
-
-
-    // Phone validation
 
     if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
-
         message.textContent =
             "Please enter a valid phone number.";
-
         return;
     }
-
-
-    // Seat validation
 
     if (selectedSeats.length === 0) {
-
         message.textContent =
             "Please select at least one seat.";
-
         return;
     }
-
-
-    // Date validation
 
     if (date < getLocalDate()) {
-
         message.textContent =
             "Please select today or a future date.";
-
         return;
     }
-
-
-    // Refresh bookings
 
     bookings = getData("cine_bookings",[]);
 
-
-    // Check seat conflict
-
     const conflict = bookings.some(booking =>
-
         booking.date === date &&
-
         booking.time === time &&
-
         booking.branchId === branch.id &&
-
         booking.hallId === hall.id &&
-
         booking.status === "Confirmed" &&
-
         (booking.seats || []).some(seat =>
             selectedSeats.includes(seat)
         )
-
     );
-
 
     if (conflict) {
 
@@ -749,9 +658,6 @@ function confirmBooking() {
 
         return;
     }
-
-
-    // Collect food orders
 
     const orderedFood = [];
 
@@ -767,54 +673,36 @@ function confirmBooking() {
         );
 
         if (item && quantity > 0) {
-
             orderedFood.push({
-
                 name:item.name,
-
                 price:Number(item.price),
-
                 quantity:quantity
-
             });
-
         }
-
     });
-
-
-    // Calculate bill
 
     const ticketTotal =
         selectedSeats.length * Number(selectedMovie.price);
 
     const foodTotal = calculateFoodTotal();
 
-
-    // Create booking record
-
     const booking = {
 
         bookingId:"CS"+Date.now().toString().slice(-8),
 
         movieId:selectedMovie.id,
-
         movieTitle:selectedMovie.name,
 
         customerName:name,
-
         customerPhone:phone,
 
         branchId:branch.id,
-
         branchName:branch.name,
 
         hallId:hall.id,
-
         hallName:hall.name,
 
         date:date,
-
         time:time,
 
         seats:[...selectedSeats],
@@ -822,50 +710,31 @@ function confirmBooking() {
         food:orderedFood,
 
         ticketTotal:ticketTotal,
-
         foodTotal:foodTotal,
-
         total:ticketTotal+foodTotal,
 
         status:"Confirmed",
 
         createdAt:new Date().toLocaleString()
-
     };
-
-
-    // Save booking
 
     bookings.push(booking);
 
     saveData("cine_bookings",bookings);
 
-
-    // Success message
-
     alert(
         "Booking successful!\n" +
-
         "Booking ID: " + booking.bookingId +
-
         "\nMovie: " + selectedMovie.name +
-
         "\nBranch: " + branch.name +
-
         "\nHall: " + hall.name +
-
         "\nSeats: " + selectedSeats.join(", ") +
-
         "\nTotal: Rs. " + booking.total
     );
-
-
-    // Close modal
 
     modal.classList.remove("show");
 
     selectedSeats = [];
-
 }
 
 
@@ -882,10 +751,8 @@ function findBookings() {
         document.getElementById("booking-history");
 
     if (!phone) {
-
         history.innerHTML =
             "<p>Please enter your phone number.</p>";
-
         return;
     }
 
@@ -895,15 +762,11 @@ function findBookings() {
         booking.customerPhone === phone
     );
 
-
     if (!results.length) {
-
         history.innerHTML =
             "<p>No bookings found for this phone number.</p>";
-
         return;
     }
-
 
     history.innerHTML = results.map(booking => `
 
@@ -911,20 +774,11 @@ function findBookings() {
 
             <h3>${escapeHTML(booking.movieTitle)}</h3>
 
-            <p>
-                Booking ID:
-                ${escapeHTML(booking.bookingId)}
-            </p>
+            <p>Booking ID: ${escapeHTML(booking.bookingId)}</p>
 
-            <p>
-                Branch:
-                ${escapeHTML(booking.branchName || "Not recorded")}
-            </p>
+            <p>Branch: ${escapeHTML(booking.branchName || "Not recorded")}</p>
 
-            <p>
-                Hall:
-                ${escapeHTML(booking.hallName || "Not recorded")}
-            </p>
+            <p>Hall: ${escapeHTML(booking.hallName || "Not recorded")}</p>
 
             <p>
                 Date: ${escapeHTML(booking.date)}
@@ -937,13 +791,9 @@ function findBookings() {
                 ${(booking.seats || []).map(escapeHTML).join(", ")}
             </p>
 
-            <p>
-                Total: Rs. ${Number(booking.total)}
-            </p>
+            <p>Total: Rs. ${Number(booking.total)}</p>
 
-            <p>
-                Status: ${escapeHTML(booking.status)}
-            </p>
+            <p>Status: ${escapeHTML(booking.status)}</p>
 
         </div>
 
@@ -971,7 +821,6 @@ document.getElementById("category-buttons")
         selectedCategory = button.dataset.category;
 
         renderMovies();
-
     });
 
 
@@ -984,23 +833,18 @@ document.getElementById("movie-search")
 
 
 // ============================================
-// 22. CLOSE BOOKING MODAL
+// 22. CLOSE MODAL
 // ============================================
 
 document.getElementById("close-modal")
     .addEventListener("click",() => {
-
         modal.classList.remove("show");
-
     });
-
 
 modal.addEventListener("click",event => {
 
     if (event.target === modal) {
-
         modal.classList.remove("show");
-
     }
 
 });
@@ -1016,7 +860,6 @@ document.getElementById("booking-date")
         selectedSeats = [];
 
         renderSeats();
-
         updateTotal();
 
     });
@@ -1032,7 +875,6 @@ document.getElementById("show-time")
         selectedSeats = [];
 
         renderSeats();
-
         updateTotal();
 
     });
@@ -1050,7 +892,6 @@ document.getElementById("branch-select")
         selectedSeats = [];
 
         renderSeats();
-
         updateTotal();
 
     });
@@ -1066,7 +907,6 @@ document.getElementById("hall-select")
         selectedSeats = [];
 
         renderSeats();
-
         updateTotal();
 
     });
@@ -1084,23 +924,14 @@ document.getElementById("confirm-booking")
 // 28. BOOKING HISTORY BUTTON
 // ============================================
 
-// Supports common button IDs.
-// If your HTML uses inline onclick="findBookings()",
-// that will also continue to work.
-
 const historyButton =
     document.getElementById("find-bookings") ||
     document.getElementById("search-bookings") ||
     document.getElementById("booking-search-btn");
 
 if (historyButton) {
-
     historyButton.addEventListener("click",findBookings);
-
 }
-
-
-// Allow Enter key in booking search
 
 const bookingSearchInput =
     document.getElementById("booking-search");
@@ -1110,9 +941,7 @@ if (bookingSearchInput) {
     bookingSearchInput.addEventListener("keydown",event => {
 
         if (event.key === "Enter") {
-
             findBookings();
-
         }
 
     });
@@ -1125,6 +954,4 @@ if (bookingSearchInput) {
 // ============================================
 
 renderMovies();
-
 renderFood();
-
