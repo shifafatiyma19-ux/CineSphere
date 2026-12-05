@@ -1,145 +1,186 @@
-
-// ============================================
-// CINESPHERE - COMPLETE FRONTEND JAVASCRIPT
-// Movies, Food, Branches, Halls & Bookings
-// ============================================
-
-
-// 1. DEFAULT MOVIES
-
+/* =========================================
+   CINESPHERE
+   Customer Website JavaScript
+   Shared Storage with Admin Panel
+========================================= */
+/* =========================================
+   1. DEFAULT MOVIES
+========================================= */
 const defaultMovies = [
-    {id:"m1",name:"Avengers: Endgame",category:"Action & Adventure",price:1400,image:"Avengers_Endgame_poster.jpg",status:"Now Showing"},
-    {id:"m2",name:"Avengers: Infinity War",category:"Action & Adventure",price:1400,image:"Avengers_INFINETE WAR_poster.jpg",status:"Now Showing"},
-    {id:"m3",name:"Fast X",category:"Action & Adventure",price:1400,image:"fast X.webp",status:"Now Showing"},
-    {id:"m4",name:"Fast & Furious",category:"Action & Adventure",price:1400,image:"FAST AND FURIOUS.jpg",status:"Now Showing"},
-
-    {id:"m5",name:"PK",category:"Comedy",price:900,image:"PK.jpeg",status:"Now Showing"},
-    {id:"m6",name:"3 Idiots",category:"Comedy",price:900,image:"3 idiots.webp",status:"Now Showing"},
-    {id:"m7",name:"Baby's Day Out",category:"Comedy",price:900,image:"babysdaysout.jpeg",status:"Now Showing"},
-    {id:"m8",name:"Hera Pheri",category:"Comedy",price:900,image:"hera pheri.webp",status:"Now Showing"},
-
-    {id:"m9",name:"The Lion King",category:"Animation & Family",price:1000,image:"the lion king.webp",status:"Now Showing"},
-    {id:"m10",name:"Coco",category:"Animation & Family",price:1000,image:"coco.webp",status:"Now Showing"},
-    {id:"m11",name:"Zootopia",category:"Animation & Family",price:1000,image:"zootopia.webp",status:"Now Showing"},
-    {id:"m12",name:"Tangled",category:"Animation & Family",price:1000,image:"tangled.webp",status:"Now Showing"},
-
-    {id:"m13",name:"Haq",category:"Drama & Romance",price:1200,image:"haq.jpg",status:"Now Showing"},
-    {id:"m14",name:"Be With You",category:"Drama & Romance",price:1200,image:"be with you.jpg",status:"Now Showing"},
-    {id:"m15",name:"Jab We Met",category:"Drama & Romance",price:1200,image:"jab we met.jpg",status:"Now Showing"},
-    {id:"m16",name:"20th Century Girl",category:"Drama & Romance",price:1200,image:"20th century girl.webp",status:"Now Showing"},
-
-    {id:"m17",name:"Mirzapur",category:"Thriller, Crime & Mystery",price:1100,image:"mirzapur.jpg",status:"Now Showing"},
-    {id:"m18",name:"Drishyam",category:"Thriller, Crime & Mystery",price:1100,image:"drishyam.webp",status:"Now Showing"},
-    {id:"m19",name:"Train to Busan",category:"Thriller, Crime & Mystery",price:1100,image:"train to busan.webp",status:"Now Showing"},
-    {id:"m20",name:"The Colony",category:"Thriller, Crime & Mystery",price:1100,image:"the colony.avif",status:"Now Showing"},
-
-    {id:"m21",name:"Avengers: Doomsday",category:"Action & Adventure",price:1400,image:"doomsday.webp",status:"Upcoming"}
+    {id:"m1", name:"Avengers: Endgame", category:"Action & Adventure", price:1400, image:"Avengers_Endgame_poster.jpg", status:"Now Showing"},
+    {id:"m2", name:"Avengers: Infinity War", category:"Action & Adventure", price:1400, image:"Avengers_INFINETE WAR_poster.jpg", status:"Now Showing"},
+    {id:"m3", name:"Fast X", category:"Action & Adventure", price:1400, image:"fast X.webp", status:"Now Showing"},
+    {id:"m4", name:"Fast & Furious", category:"Action & Adventure", price:1400, image:"FAST AND FURIOUS.jpg", status:"Now Showing"},
+    {id:"m5", name:"PK", category:"Comedy", price:900, image:"PK.jpeg", status:"Now Showing"},
+    {id:"m6", name:"3 Idiots", category:"Comedy", price:900, image:"3 idiots.webp", status:"Now Showing"},
+    {id:"m7", name:"Baby's Day Out", category:"Comedy", price:900, image:"babysdaysout.jpeg", status:"Now Showing"},
+    {id:"m8", name:"Hera Pheri", category:"Comedy", price:900, image:"hera pheri.webp", status:"Now Showing"},
+    {id:"m9", name:"The Lion King", category:"Animation & Family", price:1000, image:"the lion king.webp", status:"Now Showing"},
+    {id:"m10", name:"Coco", category:"Animation & Family", price:1000, image:"coco.webp", status:"Now Showing"},
+    {id:"m11", name:"Zootopia", category:"Animation & Family", price:1000, image:"zootopia.webp", status:"Now Showing"},
+    {id:"m12", name:"Tangled", category:"Animation & Family", price:1000, image:"tangled.webp", status:"Now Showing"},
+    {id:"m13", name:"Haq", category:"Drama & Romance", price:1200, image:"haq.jpg", status:"Now Showing"},
+    {id:"m14", name:"Be With You", category:"Drama & Romance", price:1200, image:"be with you.jpg", status:"Now Showing"},
+    {id:"m15", name:"Jab We Met", category:"Drama & Romance", price:1200, image:"jab we met.jpg", status:"Now Showing"},
+    {id:"m16", name:"20th Century Girl", category:"Drama & Romance", price:1200, image:"20th century girl.webp", status:"Now Showing"},
+    {id:"m17", name:"Mirzapur", category:"Thriller, Crime & Mystery", price:1100, image:"mirzapur.jpg", status:"Now Showing"},
+    {id:"m18", name:"Drishyam", category:"Thriller, Crime & Mystery", price:1100, image:"drishyam.webp", status:"Now Showing"},
+    {id:"m19", name:"Train to Busan", category:"Thriller, Crime & Mystery", price:1100, image:"train to busan.webp", status:"Now Showing"},
+    {id:"m20", name:"The Colony", category:"Thriller, Crime & Mystery", price:1100, image:"the colony.avif", status:"Now Showing"},
+    {id:"m21", name:"Avengers: Doomsday", category:"Action & Adventure", price:1400, image:"doomsday.webp", status:"Upcoming"}
 ];
 
 
-// 2. DEFAULT FOOD
+/* =========================================
+   2. DEFAULT FOOD ITEMS
+========================================= */
 
 const defaultFood = [
-    {id:"f1",name:"Salty Popcorn",price:300},
-    {id:"f2",name:"Caramel Popcorn",price:300},
-    {id:"f3",name:"Salty Caramel Popcorn",price:300},
-    {id:"f4",name:"Coke",price:100},
-    {id:"f5",name:"Sprite",price:100},
-    {id:"f6",name:"Dew",price:100},
-    {id:"f7",name:"Water",price:70}
+    {id:"f1", name:"Salty Popcorn", price:300},
+    {id:"f2", name:"Caramel Popcorn", price:300},
+    {id:"f3", name:"Salty Caramel Popcorn", price:300},
+    {id:"f4", name:"Coke", price:100},
+    {id:"f5", name:"Sprite", price:100},
+    {id:"f6", name:"Dew", price:100},
+    {id:"f7", name:"Water", price:70}
 ];
 
 
-// 3. CINEMA BRANCHES AND HALLS
+/* =========================================
+   3. CINEMA BRANCHES AND HALLS
+========================================= */
 
 const cinemaBranches = [
     {
         id:"1",
         name:"Branch 1",
         halls:[
-            {id:"1-1",name:"Hall 1"},
-            {id:"1-2",name:"Hall 2"},
-            {id:"1-3",name:"Hall 3"}
+            {id:"1-1", name:"Hall 1"},
+            {id:"1-2", name:"Hall 2"},
+            {id:"1-3", name:"Hall 3"}
         ]
     },
     {
         id:"2",
         name:"Branch 2",
         halls:[
-            {id:"2-1",name:"Hall 1"},
-            {id:"2-2",name:"Hall 2"},
-            {id:"2-3",name:"Hall 3"}
+            {id:"2-1", name:"Hall 1"},
+            {id:"2-2", name:"Hall 2"},
+            {id:"2-3", name:"Hall 3"}
         ]
     },
     {
         id:"3",
         name:"Branch 3",
         halls:[
-            {id:"3-1",name:"Hall 1"},
-            {id:"3-2",name:"Hall 2"},
-            {id:"3-3",name:"Hall 3"}
+            {id:"3-1", name:"Hall 1"},
+            {id:"3-2", name:"Hall 2"},
+            {id:"3-3", name:"Hall 3"}
         ]
     }
 ];
 
 
-// 4. LOCAL STORAGE
+/* =========================================
+   4. LOCAL STORAGE
+========================================= */
 
-function getData(key,fallback) {
+const STORAGE_KEYS = {
+    movies:"cine_movies",
+    food:"cine_food",
+    bookings:"cine_bookings"
+};
+
+function getData(key, fallback) {
     try {
-        const saved = localStorage.getItem(key);
-        return saved ? JSON.parse(saved) : fallback;
-    } catch(error) {
-        console.error("Storage reading error:",error);
+        const storedData = localStorage.getItem(key);
+
+        if (storedData === null) {
+            return fallback;
+        }
+
+        const parsedData = JSON.parse(storedData);
+
+        return Array.isArray(parsedData) ? parsedData : fallback;
+
+    } catch (error) {
+        console.error("Storage reading error:", error);
         return fallback;
     }
 }
 
-function saveData(key,data) {
+function saveData(key, data) {
     try {
-        localStorage.setItem(key,JSON.stringify(data));
-    } catch(error) {
-        console.error("Storage saving error:",error);
-        alert("Unable to save data in this browser.");
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+    } catch (error) {
+        console.error("Storage saving error:", error);
+        alert("Unable to save data. Please check browser storage.");
+        return false;
     }
 }
 
-if (localStorage.getItem("cine_movies") === null) {
-    saveData("cine_movies",defaultMovies);
+
+/* Initialize default data only when storage is empty */
+
+if (localStorage.getItem(STORAGE_KEYS.movies) === null) {
+    saveData(STORAGE_KEYS.movies, defaultMovies);
 }
 
-if (localStorage.getItem("cine_food") === null) {
-    saveData("cine_food",defaultFood);
+if (localStorage.getItem(STORAGE_KEYS.food) === null) {
+    saveData(STORAGE_KEYS.food, defaultFood);
 }
 
-if (localStorage.getItem("cine_bookings") === null) {
-    saveData("cine_bookings",[]);
+if (localStorage.getItem(STORAGE_KEYS.bookings) === null) {
+    saveData(STORAGE_KEYS.bookings, []);
 }
 
 
-// 5. GLOBAL VARIABLES
+/* =========================================
+   5. GLOBAL VARIABLES
+========================================= */
 
-let movies = getData("cine_movies",defaultMovies);
-let foodItems = getData("cine_food",defaultFood);
-let bookings = getData("cine_bookings",[]);
+let movies = [];
+let foodItems = [];
+let bookings = [];
 
-let selectedCategory = "All";
 let selectedMovie = null;
 let selectedSeats = [];
 
+let activeCategory = "All";
 
-// 6. HTML ELEMENTS
+
+/* =========================================
+   6. HTML ELEMENTS
+========================================= */
 
 const movieContainer = document.getElementById("movie-container");
 const upcomingContainer = document.getElementById("upcoming-container");
 const foodContainer = document.getElementById("food-container");
-const modal = document.getElementById("booking-modal");
+
+const bookingModal = document.getElementById("booking-modal");
+const closeModalButton = document.getElementById("close-modal");
+
+const branchSelect = document.getElementById("branch-select");
+const hallSelect = document.getElementById("hall-select");
+
+const seatContainer = document.getElementById("seat-container");
+const bookingFood = document.getElementById("booking-food");
+
+const customerName = document.getElementById("customer-name");
+const customerPhone = document.getElementById("customer-phone");
+const bookingDate = document.getElementById("booking-date");
+const showTime = document.getElementById("show-time");
+
+const bookingMessage = document.getElementById("booking-message");
 
 
-// 7. HELPER FUNCTIONS
+/* =========================================
+   7. HELPER FUNCTIONS
+========================================= */
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g,char => ({
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&":"&amp;",
         "<":"&lt;",
         ">":"&gt;",
@@ -149,203 +190,214 @@ function escapeHTML(value) {
 }
 
 function getLocalDate() {
-    const today = new Date();
+    const date = new Date();
 
-    return new Date(
-        today.getTime()-today.getTimezoneOffset()*60000
-    ).toISOString().slice(0,10);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function formatPrice(amount) {
+    return Number(amount || 0).toLocaleString("en-PK");
+}
+
+function refreshData() {
+    movies = getData(STORAGE_KEYS.movies, defaultMovies);
+    foodItems = getData(STORAGE_KEYS.food, defaultFood);
+    bookings = getData(STORAGE_KEYS.bookings, []);
 }
 
 
-// ============================================
-// 8. MOVIE DISPLAY
-// ============================================
+/* =========================================
+   8. DISPLAY MOVIES
+========================================= */
 
 function renderMovies() {
-
-    movies = getData("cine_movies",defaultMovies);
+    refreshData();
 
     const searchInput = document.getElementById("movie-search");
-    const search = searchInput ? searchInput.value.toLowerCase() : "";
+    const searchText = searchInput.value.toLowerCase().trim();
 
-    const showing = movies.filter(movie =>
-        movie.status === "Now Showing"
-    );
+    const availableMovies = movies.filter(movie => {
+        const matchesCategory =
+            activeCategory === "All" ||
+            movie.category === activeCategory;
 
-    const filtered = showing.filter(movie => {
+        const matchesSearch =
+            movie.name.toLowerCase().includes(searchText);
 
-        const categoryMatch =
-            selectedCategory === "All" ||
-            movie.category === selectedCategory;
-
-        const searchMatch =
-            movie.name.toLowerCase().includes(search);
-
-        return categoryMatch && searchMatch;
+        return movie.status === "Now Showing" &&
+               matchesCategory &&
+               matchesSearch;
     });
 
-    movieContainer.innerHTML = filtered.length
-        ? filtered.map(movie => `
-            <div class="movie-card">
+    if (!availableMovies.length) {
+        movieContainer.innerHTML =
+            "<p>No movies found.</p>";
+        return;
+    }
 
-                <img src="${escapeHTML(movie.image)}"
-                     alt="${escapeHTML(movie.name)}"
-                     onerror="this.src='https://placehold.co/400x600/1C1735/D4AF37?text=Movie+Poster'">
+    movieContainer.innerHTML = availableMovies.map(movie => `
+        <div class="movie-card">
 
-                <div class="movie-info">
+            <img
+                src="${escapeHTML(movie.image)}"
+                alt="${escapeHTML(movie.name)}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
 
-                    <h3>${escapeHTML(movie.name)}</h3>
+            <div class="movie-info">
 
-                    <p>${escapeHTML(movie.category)}</p>
+                <h3>${escapeHTML(movie.name)}</h3>
 
-                    <p class="movie-price">
-                        Rs. ${Number(movie.price)}
-                    </p>
-
-                    <button class="gold-button"
-                        onclick="openBooking('${escapeHTML(movie.id)}')">
-                        Book Now
-                    </button>
-
-                </div>
-            </div>
-        `).join("")
-        : "<p>No movies found.</p>";
-
-    const upcoming = movies.filter(movie =>
-        movie.status === "Upcoming"
-    );
-
-    upcomingContainer.innerHTML = upcoming.length
-        ? upcoming.map(movie => `
-            <div class="movie-card">
-
-                <img src="${escapeHTML(movie.image)}"
-                     alt="${escapeHTML(movie.name)}"
-                     onerror="this.src='https://placehold.co/400x600/1C1735/D4AF37?text=Coming+Soon'">
-
-                <div class="movie-info">
-
-                    <h3>${escapeHTML(movie.name)}</h3>
-
-                    <p>${escapeHTML(movie.category)}</p>
-
-                    <p class="movie-price">Coming Soon</p>
-
-                </div>
-            </div>
-        `).join("")
-        : "<p>No upcoming movies currently.</p>";
-}
-
-
-// ============================================
-// 9. FOOD DISPLAY
-// ============================================
-
-function renderFood() {
-
-    foodItems = getData("cine_food",defaultFood);
-
-    const icons = ["🍿","🍿","🍿","🥤","🥤","🥤","💧"];
-
-    foodContainer.innerHTML = foodItems.map((item,index) => `
-
-        <div class="food-card">
-
-            <div class="food-icon">
-                ${icons[index] || "🍽️"}
-            </div>
-
-            <div class="food-info">
-
-                <h3>${escapeHTML(item.name)}</h3>
+                <p>${escapeHTML(movie.category)}</p>
 
                 <p class="movie-price">
-                    Rs. ${Number(item.price)}
+                    Rs. ${formatPrice(movie.price)}
                 </p>
+
+                <button
+                    type="button"
+                    class="gold-button"
+                    onclick="openBooking('${escapeHTML(movie.id)}')"
+                >
+                    Book Now
+                </button>
 
             </div>
         </div>
-
     `).join("");
 }
 
 
-// ============================================
-// 10. BRANCH AND HALL SELECTION
-// ============================================
+/* =========================================
+   9. UPCOMING MOVIES
+========================================= */
 
-function loadBranchHalls() {
+function renderUpcomingMovies() {
+    refreshData();
 
-    const branchSelect = document.getElementById("branch-select");
-    const hallSelect = document.getElementById("hall-select");
-
-    const branch = cinemaBranches.find(item =>
-        item.id === branchSelect.value
+    const upcomingMovies = movies.filter(
+        movie => movie.status === "Upcoming"
     );
 
-    hallSelect.innerHTML = "";
-
-    if (!branch) {
-
-        hallSelect.innerHTML =
-            '<option value="">Select a Branch First</option>';
-
-        hallSelect.disabled = true;
-
+    if (!upcomingMovies.length) {
+        upcomingContainer.innerHTML =
+            "<p>No upcoming movies currently.</p>";
         return;
     }
 
-    hallSelect.innerHTML =
-        '<option value="">Choose a Hall</option>' +
+    upcomingContainer.innerHTML = upcomingMovies.map(movie => `
+        <div class="upcoming-card">
 
-        branch.halls.map(hall => `
-            <option value="${hall.id}">
-                ${escapeHTML(hall.name)}
-            </option>
-        `).join("");
+            <img
+                src="${escapeHTML(movie.image)}"
+                alt="${escapeHTML(movie.name)}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
 
-    hallSelect.disabled = false;
+            <div class="upcoming-info">
+
+                <span class="upcoming-badge">
+                    Coming Soon
+                </span>
+
+                <h3>${escapeHTML(movie.name)}</h3>
+
+                <p>${escapeHTML(movie.category)}</p>
+
+                <p class="movie-price">
+                    Rs. ${formatPrice(movie.price)}
+                </p>
+
+            </div>
+        </div>
+    `).join("");
 }
 
 
-function getSelectedBranchAndHall() {
+/* =========================================
+   10. CATEGORY FILTER
+========================================= */
 
-    const branchId =
-        document.getElementById("branch-select").value;
+function setupCategoryFilters() {
+    const categoryButtons = document.querySelectorAll(".category-btn");
 
-    const hallId =
-        document.getElementById("hall-select").value;
+    categoryButtons.forEach(button => {
 
-    const branch = cinemaBranches.find(item =>
-        item.id === branchId
-    );
+        button.addEventListener("click", function() {
 
-    const hall = branch?.halls.find(item =>
-        item.id === hallId
-    );
+            categoryButtons.forEach(item => {
+                item.classList.remove("active");
+            });
 
-    return {branch,hall};
+            this.classList.add("active");
+
+            activeCategory = this.dataset.category || "All";
+
+            renderMovies();
+        });
+
+    });
 }
 
 
-// ============================================
-// 11. OPEN BOOKING MODAL
-// ============================================
+/* =========================================
+   11. MOVIE SEARCH
+========================================= */
+
+document.getElementById("movie-search")
+    .addEventListener("input", renderMovies);
+
+
+/* =========================================
+   12. DISPLAY FOOD ITEMS
+========================================= */
+
+function renderFood() {
+    refreshData();
+
+    if (!foodItems.length) {
+        foodContainer.innerHTML =
+            "<p>No food items available.</p>";
+        return;
+    }
+
+    foodContainer.innerHTML = foodItems.map(item => `
+        <div class="food-card">
+
+            <h3>${escapeHTML(item.name)}</h3>
+
+            <p>Rs. ${formatPrice(item.price)}</p>
+
+        </div>
+    `).join("");
+}
+
+
+/* =========================================
+   13. OPEN BOOKING MODAL
+========================================= */
 
 function openBooking(movieId) {
 
-    movies = getData("cine_movies",defaultMovies);
+    refreshData();
 
-    selectedMovie = movies.find(movie =>
-        movie.id === movieId
+    selectedMovie = movies.find(
+        movie => movie.id === movieId
     );
 
-    if (!selectedMovie) return;
+    if (!selectedMovie) {
+        alert("Movie not found. Please refresh the website.");
+        return;
+    }
 
-    if (selectedMovie.status === "Upcoming") {
-        alert("This movie is coming soon!");
+    if (selectedMovie.status !== "Now Showing") {
+        alert("This movie is not available for booking yet.");
         return;
     }
 
@@ -355,135 +407,230 @@ function openBooking(movieId) {
         selectedMovie.name;
 
     document.getElementById("booking-movie-price").textContent =
-        "Ticket Price: Rs. " + selectedMovie.price;
+        "Ticket Price: Rs. " + formatPrice(selectedMovie.price);
 
-    const dateInput = document.getElementById("booking-date");
+    customerName.value = "";
+    customerPhone.value = "";
 
-    dateInput.min = getLocalDate();
-    dateInput.value = getLocalDate();
+    bookingDate.value = "";
+    bookingDate.min = getLocalDate();
 
-    document.getElementById("customer-name").value = "";
-    document.getElementById("customer-phone").value = "";
+    showTime.value = "";
 
-    document.getElementById("booking-message").textContent = "";
+    branchSelect.value = "";
+    hallSelect.innerHTML =
+        '<option value="">Select Hall</option>';
+    hallSelect.disabled = true;
 
-    document.getElementById("branch-select").value = "";
-
-    document.getElementById("hall-select").innerHTML =
-        '<option value="">Select a Branch First</option>';
-
-    document.getElementById("hall-select").disabled = true;
-
-    document.getElementById("show-time").selectedIndex = 0;
+    bookingMessage.textContent = "";
 
     renderSeats();
     renderBookingFood();
     updateTotal();
 
-    modal.classList.add("show");
+    bookingModal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
 }
 
 
-// ============================================
-// 12. GET BOOKED SEATS
-// ============================================
+/* Make function available to movie card buttons */
+
+window.openBooking = openBooking;
+
+
+/* =========================================
+   14. LOAD HALLS AFTER BRANCH SELECTION
+========================================= */
+
+function loadBranchHalls() {
+
+    const selectedBranch = cinemaBranches.find(
+        branch => branch.id === branchSelect.value
+    );
+
+    hallSelect.innerHTML =
+        '<option value="">Select Hall</option>';
+
+    if (!selectedBranch) {
+        hallSelect.disabled = true;
+        renderSeats();
+        return;
+    }
+
+    selectedBranch.halls.forEach(hall => {
+
+        const option = document.createElement("option");
+
+        option.value = hall.id;
+        option.textContent = hall.name;
+
+        hallSelect.appendChild(option);
+
+    });
+
+    hallSelect.disabled = false;
+
+    selectedSeats = [];
+
+    renderSeats();
+    updateTotal();
+}
+
+
+/* =========================================
+   15. SELECTED BRANCH AND HALL
+========================================= */
+
+function getSelectedBranchAndHall() {
+
+    const branch = cinemaBranches.find(
+        item => item.id === branchSelect.value
+    );
+
+    if (!branch) {
+        return null;
+    }
+
+    const hall = branch.halls.find(
+        item => item.id === hallSelect.value
+    );
+
+    if (!hall) {
+        return null;
+    }
+
+    return {
+        branchId:branch.id,
+        branchName:branch.name,
+        hallId:hall.id,
+        hallName:hall.name
+    };
+}
+
+
+/* =========================================
+   16. CHECK ALREADY BOOKED SEATS
+========================================= */
 
 function getTakenSeats() {
 
-    const date = document.getElementById("booking-date").value;
-    const time = document.getElementById("show-time").value;
+    refreshData();
 
-    const {branch,hall} = getSelectedBranchAndHall();
+    const selection = getSelectedBranchAndHall();
 
-    if (!branch || !hall || !date || !time) {
+    if (
+        !selection ||
+        !bookingDate.value ||
+        !showTime.value
+    ) {
         return [];
     }
 
-    bookings = getData("cine_bookings",[]);
+    const takenSeats = [];
 
-    return bookings
-        .filter(booking =>
-            booking.date === date &&
-            booking.time === time &&
-            booking.branchId === branch.id &&
-            booking.hallId === hall.id &&
-            booking.status === "Confirmed"
-        )
-        .flatMap(booking => booking.seats || []);
+    bookings.forEach(booking => {
+
+        const sameShow =
+            booking.status === "Confirmed" &&
+            booking.branchId === selection.branchId &&
+            booking.hallId === selection.hallId &&
+            booking.date === bookingDate.value &&
+            booking.time === showTime.value;
+
+        if (sameShow && Array.isArray(booking.seats)) {
+            takenSeats.push(...booking.seats);
+        }
+
+    });
+
+    return takenSeats;
 }
 
 
-// ============================================
-// 13. SEAT DISPLAY
-// ============================================
+/* =========================================
+   17. DISPLAY SEATS
+========================================= */
 
 function renderSeats() {
 
-    const container = document.getElementById("seat-container");
+    if (!seatContainer) return;
 
-    if (!container) return;
-
-    const {branch,hall} = getSelectedBranchAndHall();
+    const rows = ["A", "B", "C", "D"];
+    const seatsPerRow = 8;
 
     const takenSeats = getTakenSeats();
 
-    const seatNames = [];
+    seatContainer.innerHTML = "";
 
-    for (let row=1;row<=5;row++) {
-        for (let col=1;col<=6;col++) {
-            seatNames.push("R"+row+"S"+col);
+    rows.forEach(row => {
+
+        for (let number = 1; number <= seatsPerRow; number++) {
+
+            const seatName = row + number;
+
+            const seatButton = document.createElement("button");
+
+            seatButton.type = "button";
+            seatButton.className = "seat";
+            seatButton.textContent = seatName;
+            seatButton.dataset.seat = seatName;
+
+            if (takenSeats.includes(seatName)) {
+
+                seatButton.classList.add("booked");
+                seatButton.disabled = true;
+
+            } else if (selectedSeats.includes(seatName)) {
+
+                seatButton.classList.add("selected");
+
+            }
+
+            seatButton.addEventListener("click", function() {
+                toggleSeat(seatName);
+            });
+
+            seatContainer.appendChild(seatButton);
+
         }
-    }
 
-    container.innerHTML = seatNames.map(seat => {
-
-        const booked = takenSeats.includes(seat);
-        const selected = selectedSeats.includes(seat);
-        const unavailable = !branch || !hall;
-
-        return `
-            <button type="button"
-                class="seat
-                ${booked ? "booked" : ""}
-                ${selected ? "selected" : ""}"
-                ${booked || unavailable ? "disabled" : ""}
-                onclick="toggleSeat('${seat}')">
-
-                ${seat}
-
-            </button>
-        `;
-
-    }).join("");
+    });
 }
 
 
-// ============================================
-// 14. SEAT SELECTION
-// ============================================
+/* =========================================
+   18. SELECT OR DESELECT SEAT
+========================================= */
 
-function toggleSeat(seat) {
+function toggleSeat(seatName) {
 
-    const {branch,hall} = getSelectedBranchAndHall();
-
-    if (!branch || !hall) {
-        alert("Please select a branch and hall first.");
+    if (!getSelectedBranchAndHall()) {
+        alert("Please select your branch and hall first.");
         return;
     }
 
-    if (getTakenSeats().includes(seat)) {
+    if (!bookingDate.value || !showTime.value) {
+        alert("Please select booking date and show time first.");
         return;
     }
 
-    if (selectedSeats.includes(seat)) {
+    const takenSeats = getTakenSeats();
 
-        selectedSeats = selectedSeats.filter(item =>
-            item !== seat
+    if (takenSeats.includes(seatName)) {
+        alert("This seat is already booked.");
+        return;
+    }
+
+    if (selectedSeats.includes(seatName)) {
+
+        selectedSeats = selectedSeats.filter(
+            seat => seat !== seatName
         );
 
     } else {
 
-        selectedSeats.push(seat);
+        selectedSeats.push(seatName);
 
     }
 
@@ -492,166 +639,171 @@ function toggleSeat(seat) {
 }
 
 
-// ============================================
-// 15. FOOD IN BOOKING MODAL
-// ============================================
+/* =========================================
+   19. DISPLAY FOOD IN BOOKING MODAL
+========================================= */
 
 function renderBookingFood() {
 
-    foodItems = getData("cine_food",defaultFood);
+    refreshData();
 
-    document.getElementById("booking-food").innerHTML =
-        foodItems.map(item => `
+    bookingFood.innerHTML = foodItems.map(item => `
+        <label>
+            <input
+                type="checkbox"
+                class="food-checkbox"
+                value="${escapeHTML(item.id)}"
+                data-price="${Number(item.price)}"
+            >
 
-            <div class="booking-food-row">
+            <span>
+                ${escapeHTML(item.name)}
+                - Rs. ${formatPrice(item.price)}
+            </span>
+        </label>
+    `).join("");
 
-                <span>
-                    ${escapeHTML(item.name)}
-                    — Rs. ${Number(item.price)}
-                </span>
+    document.querySelectorAll(".food-checkbox").forEach(input => {
 
-                <input type="number"
-                    min="0"
-                    max="20"
-                    value="0"
-                    class="food-quantity"
-                    data-id="${escapeHTML(item.id)}">
+        input.addEventListener("change", updateTotal);
 
-            </div>
-
-        `).join("");
-
-    document.querySelectorAll(".food-quantity").forEach(input => {
-        input.addEventListener("input",updateTotal);
     });
 }
 
 
-// ============================================
-// 16. FOOD TOTAL
-// ============================================
+/* =========================================
+   20. CALCULATE FOOD TOTAL
+========================================= */
 
 function calculateFoodTotal() {
 
     let total = 0;
 
-    document.querySelectorAll(".food-quantity").forEach(input => {
+    const selectedFood = document.querySelectorAll(
+        ".food-checkbox:checked"
+    );
 
-        const item = foodItems.find(food =>
-            food.id === input.dataset.id
-        );
-
-        const quantity = Math.max(
-            0,
-            Math.min(20,Number(input.value) || 0)
-        );
-
-        if (item) {
-            total += Number(item.price)*quantity;
-        }
+    selectedFood.forEach(input => {
+        total += Number(input.dataset.price || 0);
     });
 
     return total;
 }
 
 
-// ============================================
-// 17. BILL CALCULATION
-// ============================================
+/* =========================================
+   21. UPDATE BOOKING TOTAL
+========================================= */
 
 function updateTotal() {
 
-    const ticketTotal = selectedMovie
-        ? selectedSeats.length * Number(selectedMovie.price)
+    const ticketPrice = selectedMovie
+        ? Number(selectedMovie.price) * selectedSeats.length
         : 0;
 
-    const foodTotal = calculateFoodTotal();
+    const foodPrice = calculateFoodTotal();
+
+    const grandTotal = ticketPrice + foodPrice;
 
     document.getElementById("ticket-total").textContent =
-        ticketTotal;
+        "Rs. " + formatPrice(ticketPrice);
 
     document.getElementById("food-total").textContent =
-        foodTotal;
+        "Rs. " + formatPrice(foodPrice);
 
     document.getElementById("grand-total").textContent =
-        ticketTotal + foodTotal;
+        "Rs. " + formatPrice(grandTotal);
 }
 
 
-// ============================================
-// 18. CONFIRM BOOKING
-// ============================================
+/* =========================================
+   22. GENERATE BOOKING ID
+========================================= */
+
+function generateBookingId() {
+
+    return "CS-" +
+        Date.now().toString().slice(-8);
+}
+
+
+/* =========================================
+   23. CONFIRM BOOKING
+========================================= */
 
 function confirmBooking() {
 
-    if (!selectedMovie) return;
+    refreshData();
 
-    const name =
-        document.getElementById("customer-name").value.trim();
-
-    const phone =
-        document.getElementById("customer-phone").value.trim();
-
-    const date =
-        document.getElementById("booking-date").value;
-
-    const time =
-        document.getElementById("show-time").value;
-
-    const message =
-        document.getElementById("booking-message");
-
-    const {branch,hall} = getSelectedBranchAndHall();
-
-    if (!name || !phone || !date) {
-        message.textContent =
-            "Please complete all customer details.";
+    if (!selectedMovie) {
+        alert("Please select a movie.");
         return;
     }
 
-    if (!branch || !hall) {
-        message.textContent =
-            "Please select a branch and cinema hall.";
+    const name = customerName.value.trim();
+    const phone = customerPhone.value.trim();
+
+    const date = bookingDate.value;
+    const time = showTime.value;
+
+    const selection = getSelectedBranchAndHall();
+
+    if (!name) {
+        alert("Please enter your full name.");
+        customerName.focus();
         return;
     }
 
-    if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
-        message.textContent =
-            "Please enter a valid phone number.";
+    if (!/^[0-9+\-\s()]{10,18}$/.test(phone)) {
+        alert("Please enter a valid phone number.");
+        customerPhone.focus();
+        return;
+    }
+
+    if (!selection) {
+        alert("Please select your cinema branch and hall.");
+        branchSelect.focus();
+        return;
+    }
+
+    if (!date || date < getLocalDate()) {
+        alert("Please select a valid booking date.");
+        bookingDate.focus();
+        return;
+    }
+
+    if (!time) {
+        alert("Please select a show time.");
+        showTime.focus();
         return;
     }
 
     if (selectedSeats.length === 0) {
-        message.textContent =
-            "Please select at least one seat.";
+        alert("Please select at least one seat.");
+        seatContainer.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
         return;
     }
 
-    if (date < getLocalDate()) {
-        message.textContent =
-            "Please select today or a future date.";
-        return;
-    }
+    /* Check seats again before saving */
 
-    bookings = getData("cine_bookings",[]);
+    const takenSeats = getTakenSeats();
 
-    const conflict = bookings.some(booking =>
-        booking.date === date &&
-        booking.time === time &&
-        booking.branchId === branch.id &&
-        booking.hallId === hall.id &&
-        booking.status === "Confirmed" &&
-        (booking.seats || []).some(seat =>
-            selectedSeats.includes(seat)
-        )
+    const unavailableSeat = selectedSeats.find(
+        seat => takenSeats.includes(seat)
     );
 
-    if (conflict) {
+    if (unavailableSeat) {
+        alert(
+            "Seat " + unavailableSeat +
+            " has already been booked. Please select another seat."
+        );
 
-        message.textContent =
-            "One or more seats have just been booked. Please select again.";
-
-        selectedSeats = [];
+        selectedSeats = selectedSeats.filter(
+            seat => !takenSeats.includes(seat)
+        );
 
         renderSeats();
         updateTotal();
@@ -659,299 +811,371 @@ function confirmBooking() {
         return;
     }
 
-    const orderedFood = [];
 
-    document.querySelectorAll(".food-quantity").forEach(input => {
+    /* Selected food */
 
-        const quantity = Math.max(
-            0,
-            Math.min(20,Number(input.value) || 0)
-        );
+    const selectedFood = [];
 
-        const item = foodItems.find(food =>
-            food.id === input.dataset.id
-        );
+    document.querySelectorAll(".food-checkbox:checked")
+        .forEach(input => {
 
-        if (item && quantity > 0) {
-            orderedFood.push({
-                name:item.name,
-                price:Number(item.price),
-                quantity:quantity
-            });
-        }
-    });
+            const item = foodItems.find(
+                food => food.id === input.value
+            );
+
+            if (item) {
+                selectedFood.push({
+                    id:item.id,
+                    name:item.name,
+                    price:Number(item.price)
+                });
+            }
+
+        });
+
+
+    /* Calculate bill */
 
     const ticketTotal =
-        selectedSeats.length * Number(selectedMovie.price);
+        Number(selectedMovie.price) * selectedSeats.length;
 
-    const foodTotal = calculateFoodTotal();
+    const foodTotal = selectedFood.reduce(
+        (sum, item) => sum + item.price,
+        0
+    );
+
+    const grandTotal = ticketTotal + foodTotal;
+
+
+    /* Booking record */
 
     const booking = {
 
-        bookingId:"CS"+Date.now().toString().slice(-8),
-
-        movieId:selectedMovie.id,
-        movieTitle:selectedMovie.name,
+        bookingId:generateBookingId(),
 
         customerName:name,
         customerPhone:phone,
 
-        branchId:branch.id,
-        branchName:branch.name,
+        movieId:selectedMovie.id,
+        movieTitle:selectedMovie.name,
 
-        hallId:hall.id,
-        hallName:hall.name,
+        branchId:selection.branchId,
+        branchName:selection.branchName,
+
+        hallId:selection.hallId,
+        hallName:selection.hallName,
 
         date:date,
         time:time,
 
         seats:[...selectedSeats],
 
-        food:orderedFood,
+        food:selectedFood,
 
         ticketTotal:ticketTotal,
         foodTotal:foodTotal,
-        total:ticketTotal+foodTotal,
+        total:grandTotal,
 
         status:"Confirmed",
 
-        createdAt:new Date().toLocaleString()
+        createdAt:new Date().toISOString()
+
     };
+
+
+    /* Save booking */
+
+    bookings = getData(STORAGE_KEYS.bookings, []);
 
     bookings.push(booking);
 
-    saveData("cine_bookings",bookings);
+    const saved = saveData(STORAGE_KEYS.bookings, bookings);
+
+    if (!saved) {
+        return;
+    }
+
+
+    /* Confirmation message */
+
+    bookingMessage.textContent =
+        "Booking confirmed! Your Booking ID: " +
+        booking.bookingId;
 
     alert(
-        "Booking successful!\n" +
+        "Booking Successful!\n\n" +
         "Booking ID: " + booking.bookingId +
-        "\nMovie: " + selectedMovie.name +
-        "\nBranch: " + branch.name +
-        "\nHall: " + hall.name +
-        "\nSeats: " + selectedSeats.join(", ") +
-        "\nTotal: Rs. " + booking.total
+        "\nMovie: " + booking.movieTitle +
+        "\nBranch: " + booking.branchName +
+        "\nHall: " + booking.hallName +
+        "\nSeats: " + booking.seats.join(", ") +
+        "\nTotal: Rs. " + formatPrice(booking.total)
     );
 
-    modal.classList.remove("show");
+    renderBookingHistory();
 
+    setTimeout(() => {
+        closeBookingModal();
+    }, 1200);
+
+}
+
+
+/* =========================================
+   24. CLOSE BOOKING MODAL
+========================================= */
+
+function closeBookingModal() {
+
+    bookingModal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+    selectedMovie = null;
     selectedSeats = [];
+
 }
 
-
-// ============================================
-// 19. BOOKING HISTORY
-// ============================================
-
-function findBookings() {
-
-    const phone =
-        document.getElementById("booking-search").value.trim();
-
-    const history =
-        document.getElementById("booking-history");
-
-    if (!phone) {
-        history.innerHTML =
-            "<p>Please enter your phone number.</p>";
-        return;
-    }
-
-    bookings = getData("cine_bookings",[]);
-
-    const results = bookings.filter(booking =>
-        booking.customerPhone === phone
-    );
-
-    if (!results.length) {
-        history.innerHTML =
-            "<p>No bookings found for this phone number.</p>";
-        return;
-    }
-
-    history.innerHTML = results.map(booking => `
-
-        <div class="booking-item">
-
-            <h3>${escapeHTML(booking.movieTitle)}</h3>
-
-            <p>Booking ID: ${escapeHTML(booking.bookingId)}</p>
-
-            <p>Branch: ${escapeHTML(booking.branchName || "Not recorded")}</p>
-
-            <p>Hall: ${escapeHTML(booking.hallName || "Not recorded")}</p>
-
-            <p>
-                Date: ${escapeHTML(booking.date)}
-                |
-                Time: ${escapeHTML(booking.time)}
-            </p>
-
-            <p>
-                Seats:
-                ${(booking.seats || []).map(escapeHTML).join(", ")}
-            </p>
-
-            <p>Total: Rs. ${Number(booking.total)}</p>
-
-            <p>Status: ${escapeHTML(booking.status)}</p>
-
-        </div>
-
-    `).join("");
-}
+closeModalButton.addEventListener(
+    "click",
+    closeBookingModal
+);
 
 
-// ============================================
-// 20. CATEGORY BUTTONS
-// ============================================
+/* Close modal when clicking outside */
 
-document.getElementById("category-buttons")
-    .addEventListener("click",event => {
+bookingModal.addEventListener("click", function(event) {
 
-        const button = event.target.closest(".category-btn");
-
-        if (!button) return;
-
-        document.querySelectorAll(".category-btn").forEach(item =>
-            item.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        selectedCategory = button.dataset.category;
-
-        renderMovies();
-    });
-
-
-// ============================================
-// 21. MOVIE SEARCH
-// ============================================
-
-document.getElementById("movie-search")
-    .addEventListener("input",renderMovies);
-
-
-// ============================================
-// 22. CLOSE MODAL
-// ============================================
-
-document.getElementById("close-modal")
-    .addEventListener("click",() => {
-        modal.classList.remove("show");
-    });
-
-modal.addEventListener("click",event => {
-
-    if (event.target === modal) {
-        modal.classList.remove("show");
+    if (event.target === bookingModal) {
+        closeBookingModal();
     }
 
 });
 
 
-// ============================================
-// 23. DATE CHANGE
-// ============================================
+/* =========================================
+   25. BRANCH, HALL, DATE AND TIME EVENTS
+========================================= */
 
-document.getElementById("booking-date")
-    .addEventListener("change",() => {
+branchSelect.addEventListener("change", function() {
 
-        selectedSeats = [];
+    loadBranchHalls();
 
-        renderSeats();
-        updateTotal();
+});
 
-    });
+hallSelect.addEventListener("change", function() {
 
+    selectedSeats = [];
 
-// ============================================
-// 24. SHOWTIME CHANGE
-// ============================================
+    renderSeats();
+    updateTotal();
 
-document.getElementById("show-time")
-    .addEventListener("change",() => {
+});
 
-        selectedSeats = [];
+bookingDate.addEventListener("change", function() {
 
-        renderSeats();
-        updateTotal();
+    selectedSeats = [];
 
-    });
+    renderSeats();
+    updateTotal();
 
+});
 
-// ============================================
-// 25. BRANCH CHANGE
-// ============================================
+showTime.addEventListener("change", function() {
 
-document.getElementById("branch-select")
-    .addEventListener("change",() => {
+    selectedSeats = [];
 
-        loadBranchHalls();
+    renderSeats();
+    updateTotal();
 
-        selectedSeats = [];
-
-        renderSeats();
-        updateTotal();
-
-    });
+});
 
 
-// ============================================
-// 26. HALL CHANGE
-// ============================================
-
-document.getElementById("hall-select")
-    .addEventListener("change",() => {
-
-        selectedSeats = [];
-
-        renderSeats();
-        updateTotal();
-
-    });
-
-
-// ============================================
-// 27. CONFIRM BOOKING BUTTON
-// ============================================
+/* =========================================
+   26. CONFIRM BOOKING BUTTON
+========================================= */
 
 document.getElementById("confirm-booking")
-    .addEventListener("click",confirmBooking);
+    .addEventListener("click", confirmBooking);
 
 
-// ============================================
-// 28. BOOKING HISTORY BUTTON
-// ============================================
+/* =========================================
+   27. CUSTOMER BOOKING HISTORY
+========================================= */
 
-const historyButton =
-    document.getElementById("find-bookings") ||
-    document.getElementById("search-bookings") ||
-    document.getElementById("booking-search-btn");
+function renderBookingHistory() {
 
-if (historyButton) {
-    historyButton.addEventListener("click",findBookings);
-}
+    refreshData();
 
-const bookingSearchInput =
-    document.getElementById("booking-search");
+    const searchInput = document.getElementById("booking-search");
 
-if (bookingSearchInput) {
+    const query = searchInput.value.toLowerCase().trim();
 
-    bookingSearchInput.addEventListener("keydown",event => {
+    const bookingHistory = document.getElementById("booking-history");
 
-        if (event.key === "Enter") {
-            findBookings();
-        }
+    const filteredBookings = bookings.filter(booking => {
+
+        return [
+            booking.bookingId,
+            booking.customerName,
+            booking.customerPhone,
+            booking.movieTitle
+        ].some(value =>
+            String(value || "").toLowerCase().includes(query)
+        );
 
     });
 
+    if (!filteredBookings.length) {
+
+        bookingHistory.innerHTML =
+            "<p>No bookings found. Please check your search details.</p>";
+
+        return;
+    }
+
+    bookingHistory.innerHTML = filteredBookings.map(booking => `
+
+        <div class="booking-card">
+
+            <h3>${escapeHTML(booking.movieTitle)}</h3>
+
+            <p>
+                <strong>Booking ID:</strong>
+                ${escapeHTML(booking.bookingId)}
+            </p>
+
+            <p>
+                <strong>Customer:</strong>
+                ${escapeHTML(booking.customerName)}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                ${escapeHTML(booking.customerPhone)}
+            </p>
+
+            <p>
+                <strong>Branch:</strong>
+                ${escapeHTML(booking.branchName || "Not available")}
+            </p>
+
+            <p>
+                <strong>Hall:</strong>
+                ${escapeHTML(booking.hallName || "Not available")}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                ${escapeHTML(booking.date)}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                ${escapeHTML(booking.time)}
+            </p>
+
+            <p>
+                <strong>Seats:</strong>
+                ${(Array.isArray(booking.seats) ? booking.seats : [])
+                    .map(seat => escapeHTML(seat))
+                    .join(", ")}
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                Rs. ${formatPrice(booking.total)}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                ${escapeHTML(booking.status)}
+            </p>
+
+        </div>
+
+    `).join("");
+
 }
 
 
-// ============================================
-// 29. INITIAL PAGE RENDER
-// ============================================
+/* =========================================
+   28. FIND BOOKINGS BUTTON
+========================================= */
 
-renderMovies();
-renderFood();
+document.getElementById("find-bookings")
+    .addEventListener("click", renderBookingHistory);
+
+document.getElementById("booking-search")
+    .addEventListener("input", renderBookingHistory);
+
+
+/* =========================================
+   29. REFRESH WHEN ADMIN CHANGES DATA
+========================================= */
+
+window.addEventListener("storage", function(event) {
+
+    if (
+        event.key === null ||
+        [
+            STORAGE_KEYS.movies,
+            STORAGE_KEYS.food,
+            STORAGE_KEYS.bookings
+        ].includes(event.key)
+    ) {
+
+        renderMovies();
+        renderUpcomingMovies();
+        renderFood();
+        renderBookingHistory();
+
+        if (bookingModal.classList.contains("show")) {
+
+            if (selectedMovie) {
+
+                const updatedMovie = getData(
+                    STORAGE_KEYS.movies,
+                    defaultMovies
+                ).find(movie => movie.id === selectedMovie.id);
+
+                if (updatedMovie) {
+                    selectedMovie = updatedMovie;
+
+                    document.getElementById("booking-movie-title").textContent =
+                        selectedMovie.name;
+
+                    document.getElementById("booking-movie-price").textContent =
+                        "Ticket Price: Rs. " + formatPrice(selectedMovie.price);
+                }
+            }
+
+            renderSeats();
+            updateTotal();
+        }
+
+    }
+
+});
+
+
+/* =========================================
+   30. INITIALIZE WEBSITE
+========================================= */
+
+function initializeWebsite() {
+
+    refreshData();
+
+    setupCategoryFilters();
+
+    renderMovies();
+    renderUpcomingMovies();
+    renderFood();
+    renderBookingHistory();
+
+    bookingDate.min = getLocalDate();
+
+}
+
+initializeWebsite();
